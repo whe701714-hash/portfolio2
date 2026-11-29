@@ -1,0 +1,59 @@
+.desk-pet {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  overflow-clip-margin: 8px;
+  pointer-events: none;
+}
+.desk-pet button {
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  touch-action: manipulation;
+  background: transparent;
+}
+.desk-pet button:focus-visible { outline: 2px solid #9b6390; outline-offset: 3px; }
+.desk-pet__dog {
+  width: var(--dog-size);
+  aspect-ratio: 1;
+  border-radius: 35%;
+}
+.desk-pet__sprite {
+  position: absolute;
+  inset: 0;
+  background: url("assets/desk-dog.webp") no-repeat;
+  background-size: 600% 500%;
+  transform: scaleX(var(--facing, 1));
+}
+.desk-pet__dog::before {
+  content: "";
+  position: absolute;
+  inset: 82% 12% 11%;
+  border-radius: 50%;
+  background: #352b472b;
+  filter: blur(3px);
+}
+.desk-pet button.desk-pet__ball {
+  width: var(--ball-size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 29%, #ffdae7 0 19%, #f8bfd3 23% 57%, #e99cb9 90%);
+  box-shadow: 0 3px 5px #48324e28;
+}
+.desk-pet__heart {
+  position: absolute;
+  color: #e88aaf;
+  animation: desk-pet-heart 800ms ease-out both;
+}
+@keyframes desk-pet-heart {
+  from { opacity: .95; translate: 0 4px; }
+  to { opacity: 0; translate: var(--drift) -34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .desk-pet__heart { animation-name: desk-pet-heart-fade; }
+}
+@keyframes desk-pet-heart-fade { to { opacity: 0; } }
