@@ -160,8 +160,9 @@ function markNavigation() {
 function scrollToSection(id) {
   const target = select(id);
   if (!target) return;
-  target.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+  target.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
   history.pushState(null, '', id);
+  selectAll('.bar nav a').forEach(link => link.toggleAttribute('aria-current', link.hash === id));
 }
 
 function alignInitialAnchor() {
@@ -192,7 +193,7 @@ function attachDrag(element, boundsElement, onTap) {
   element.addEventListener('pointerdown', event => {
     if (event.button !== undefined && event.button !== 0) return;
     if (event.target.closest('input, button:not(.print):not(.folder):not(.record):not(.ticket):not(.pixel):not(.polaroid)')) return;
-    start = {x: event.clientX, y: event.clientY, offset: {...offset}};
+    start = {x: event.clientX, y: event.clientY, offset: {...offset}, target: event.target};
     moved = false;
     element.style.zIndex = String(++nextObjectZ);
     element.setPointerCapture?.(event.pointerId);
@@ -214,8 +215,9 @@ function attachDrag(element, boundsElement, onTap) {
     element.releasePointerCapture?.(event.pointerId);
     element.classList.remove('is-pressed', 'is-dragging');
     const wasMoved = moved;
+    const pressedTarget = start.target;
     start = null;
-    if (!wasMoved) onTap?.(event);
+    if (event.type === 'pointerup' && !wasMoved) onTap?.(event, pressedTarget);
   };
   element.addEventListener('pointerup', finish);
   element.addEventListener('pointercancel', finish);
@@ -223,7 +225,7 @@ function attachDrag(element, boundsElement, onTap) {
     if (event.detail === 0) onTap?.(event);
   });
   if (element.classList.contains('identity')) element.addEventListener('keydown', event => {
-    if (event.key !== 'Enter' && event.key !== ' ') return;
+    if (event.target !== element || (event.key !== 'Enter' && event.key !== ' ')) return;
     event.preventDefault();
     onTap?.(event);
   });
@@ -263,8 +265,18 @@ function initHeroInteractions() {
   })();
   pixel.setAttribute('aria-disabled', String(!figmaUrl));
   const terminal = select('.terminal');
+  const photo = select('.polaroid');
+  const openAboutFromPhoto = () => {
+    if (!identity.matches('.photo-ready:not(.shooting)')) return;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      photo.animate([{scale: .98}, {scale: 1}], {duration: 160, easing: 'ease-out'});
+    }
+    scrollToSection('#about');
+  };
   const resetters = [
-    attachDrag(identity, desk),
+    attachDrag(identity, desk, (event, pressedTarget) => {
+      if (pressedTarget && photo.contains(pressedTarget)) openAboutFromPhoto();
+    }),
     attachDrag(ticket, desk, () => toggleNote(ticket, '设计手记 · 通过研究、原型与界面细节，把复杂问题变成清晰体验。')),
     attachDrag(record, desk, () => {
       const playing = record.toggleAttribute('data-playing');
@@ -293,7 +305,6 @@ function initHeroInteractions() {
     attachDrag(terminal, desk)
   ];
   select('.reset-layout').addEventListener('click', () => resetters.forEach(reset => reset()));
-  const photo = select('.polaroid');
   const cancelHoverFlash = initCameraHoverFlash(identity);
   let shooting = false;
   const shoot = () => {
@@ -309,8 +320,21 @@ function initHeroInteractions() {
     setTimeout(() => { identity.classList.remove('shooting'); shooting = false; }, 2400);
   };
   select('.camera-shutter').addEventListener('click', event => { event.stopPropagation(); shoot(); });
-  photo.addEventListener('click', event => { event.stopPropagation(); scrollToSection('#about'); });
-  identity.addEventListener('keydown', event => { if(event.key==='Enter'||event.key===' '){event.preventDefault();shoot();} });
+  photo.addEventListener('click', event => {
+    event.stopPropagation();
+    if (event.detail === 0) openAboutFromPhoto();
+  });
+  photo.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    event.preventDefault();
+    if (!event.repeat) openAboutFromPhoto();
+  });
+  identity.addEventListener('keydown', event => {
+    if (event.target === identity && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      shoot();
+    }
+  });
   if(reducedMotion) identity.classList.add('photo-ready');
   else if(document.body.classList.contains('brand-intro-active')) window.addEventListener('homeentryend', shoot, {once:true});
   else setTimeout(shoot, 1050);

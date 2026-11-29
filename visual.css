@@ -233,8 +233,8 @@ html.intro-pending .hero > .section-label { opacity: 0; }
 .identity.photo-free .polaroid{z-index:4}
 .identity.photo-ready .polaroid{opacity:1;translate:0 43px;rotate:-4deg;clip-path:inset(0)}
 .identity.photo-ready .polaroid-photo{filter:none}
-.identity:is(:hover,:focus-within) .camera-body{translate:0 -5px}
-.identity:is(:hover,:focus-within) .camera-shutter{filter:brightness(1.08);transform:translateY(2px)}
+.camera-body:is(:hover,:focus-within){translate:0 -5px}
+.camera-body:is(:hover,:focus-within) .camera-shutter{filter:brightness(1.08);transform:translateY(2px)}
 .identity.camera-shooting .camera-body{animation:camera-shake 220ms ease-in-out 1}
 .identity.camera-shooting .camera-flash{box-shadow:0 0 0 13px #fff8d988,0 0 26px 9px #fff3a7}
 .identity.camera-shooting .camera-shutter{transform:translateY(3px)}
@@ -264,6 +264,44 @@ html.intro-pending .hero > .section-label { opacity: 0; }
 /* Fit the full instant-camera assembly below the hero label without changing its feed motion. */
 .camera-composition{position:absolute;inset:0;width:100%;height:100%;transform:scale(.94) translateY(26px);transform-origin:50% 0;}
 @media(max-width:640px){.camera-composition{transform:scale(.95) translateY(22px)}}
+
+.identity.photo-ready:not(.shooting) .polaroid {
+  clip-path: none;
+  /* The exit mask concealed the idle shadow. Keep the same idle appearance. */
+  box-shadow: none;
+  transition: opacity 220ms ease, translate 1600ms cubic-bezier(.36,.06,.2,1),
+    rotate 360ms cubic-bezier(.2,.8,.2,1), clip-path 1550ms cubic-bezier(.4,0,.2,1),
+    transform 290ms cubic-bezier(.22,1,.36,1), box-shadow 290ms ease;
+}
+.polaroid-tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 9px);
+  width: max-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: #333b49;
+  font: 11px/1.2 var(--mono);
+  box-shadow: 0 4px 12px #31436c12;
+  translate: -50% 4px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 290ms ease, translate 290ms cubic-bezier(.22,1,.36,1);
+}
+.identity.photo-ready:not(.shooting,.is-dragging) .polaroid:is(:hover,:focus-visible) {
+  transform: translateY(-8px) rotate(2deg) scale(1.04);
+  box-shadow: 0 12px 24px #31436c30;
+}
+.identity.photo-ready:not(.shooting,.is-dragging) .polaroid:is(:hover,:focus-visible) .polaroid-tooltip {
+  opacity: 1;
+  translate: -50% 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .identity.photo-ready:not(.shooting) .polaroid { box-shadow: 0 9px 20px #31436c18; }
+  .identity.photo-ready:not(.shooting,.is-dragging) .polaroid:is(:hover,:focus-visible) { transform: none; }
+  .polaroid-tooltip { transition: none; }
+}
 @media(min-width:641px){.pixel{left:0%;top:64%}}
 
 /* Figma portfolio shortcut: keep the existing draggable mint tile geometry. */
