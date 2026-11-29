@@ -62,27 +62,6 @@ button.prop:is(:hover,:focus-visible){transform:translate3d(var(--drag-x),calc(v
 @media(max-width:640px){.identity-card{min-height:250px}.terminal-output{min-height:68px}.reset-layout{bottom:-33px}.viewer-navigation{display:none}.prop:is(:hover,:focus-visible),.print:is(:hover,:focus-visible){--hover-y:0px;--hover-scale:1;--hover-angle:0deg}}
 @media(prefers-reduced-motion:reduce){.identity-card,.record .disc,.folder-paper,.memo,.prop,.print{transition:none!important}.record[data-playing] .disc{animation:none}.terminal-prompt{animation:none}}
 
-/* Entry uses independent transform properties so it composes with drag and hover. */
-html.intro-pending .prop{opacity:0}
-body.is-intro .prop{transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(var(--hover-scale))}
-body.is-intro .signature,.intro-ready .signature{transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(var(--hover-scale))}
-html.intro-pending .identity,body.is-intro .identity{translate:-80px -65px;rotate:-13deg;scale:.93}
-html.intro-pending .ticket,body.is-intro .ticket{translate:95px -68px;rotate:13deg;scale:.94}
-html.intro-pending .record,body.is-intro .record{translate:42px 48px;rotate:-12deg;scale:.88}
-html.intro-pending .folder,body.is-intro .folder{translate:90px 14px;rotate:13deg;scale:.92}
-html.intro-pending .pixel,body.is-intro .pixel{translate:-20px 26px;rotate:-8deg;scale:.72}
-html.intro-pending .terminal,body.is-intro .terminal{translate:18px 38px;rotate:4deg;scale:.95}
-html.intro-pending .signature,body.is-intro .signature{translate:0 10px;rotate:3deg;clip-path:inset(0 100% 0 0);opacity:0}
-.is-intro .bar,.is-intro .section-label{opacity:0;translate:0 -12px}
-.intro-ready .bar,.intro-ready .section-label{transition:opacity 350ms var(--ease),translate 350ms var(--ease);opacity:1;translate:0 0}
-.intro-ready .prop{transition:opacity 300ms var(--ease),translate var(--intro-duration,620ms) cubic-bezier(.22,.9,.25,1),rotate var(--intro-duration,620ms) cubic-bezier(.22,.9,.25,1),scale var(--intro-duration,620ms) cubic-bezier(.22,.9,.25,1),box-shadow var(--quick);opacity:1;translate:0 0;rotate:0deg;scale:1}
-.intro-ready .identity{transition-delay:var(--intro-identity,120ms)}
-.intro-ready .ticket{transition-delay:var(--intro-ticket,210ms)}
-.intro-ready .record{transition-delay:var(--intro-record,310ms)}
-.intro-ready .folder{transition-delay:var(--intro-folder,400ms)}
-.intro-ready .pixel{transition-delay:var(--intro-pixel,500ms)}
-.intro-ready .terminal{transition-delay:var(--intro-terminal,610ms)}
-.intro-ready .signature{transition:clip-path 550ms var(--intro-signature,760ms) var(--ease),opacity 350ms var(--intro-signature,760ms) var(--ease),translate 550ms var(--intro-signature,760ms) var(--ease),rotate 550ms var(--intro-signature,760ms) var(--ease);clip-path:inset(0);opacity:1;translate:0 0;rotate:0deg}
 .prop:is(:hover,:focus-visible),.print:is(:hover,:focus-visible){--hover-y:-9px;--hover-scale:1.05;--hover-angle:calc(var(--angle) * -.35);z-index:30}
 .about.in-view .memo,.about.in-view .statement,.work.in-view .window,.play.in-view .print{animation:section-rise 540ms var(--ease) both}
 @keyframes section-rise{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
@@ -141,17 +120,6 @@ body.brand-intro-exiting .brand-intro__decor>span{translate:var(--spread-x,0) va
 body.brand-intro-exiting .intro-chip{--spread-x:-38px}body.brand-intro-exiting .intro-pointer,body.brand-intro-exiting .intro-pill{--spread-x:42px}body.brand-intro-exiting .intro-star,body.brand-intro-exiting .intro-circle{--spread-y:-46px}body.brand-intro-exiting .intro-pen,body.brand-intro-exiting .intro-shape{--spread-y:36px}
 body.brand-intro-exiting .brand-intro__skip{opacity:0;pointer-events:none}
 body.brand-intro-hidden .brand-intro{visibility:hidden}
-body.is-intro .bar,body.is-intro .section-label{transition-delay:0ms}
-.intro-ready .bar{transition-delay:var(--intro-nav,0ms)}
-.intro-ready .section-label{transition-delay:var(--intro-section-label,0ms)}
-.intro-ready .prop{transition-duration:900ms}
-.intro-ready .identity{transition-delay:var(--intro-identity,0ms)}
-.intro-ready .ticket{transition-delay:var(--intro-ticket,75ms)}
-.intro-ready .record{transition-delay:var(--intro-record,135ms)}
-.intro-ready .folder{transition-delay:var(--intro-folder,195ms)}
-.intro-ready .pixel{transition-delay:var(--intro-pixel,250ms)}
-.intro-ready .terminal{transition-delay:var(--intro-terminal,300ms)}
-.intro-ready .signature{transition:clip-path var(--intro-signature-duration,320ms) var(--intro-signature,320ms) var(--ease),opacity var(--intro-signature-duration,320ms) var(--intro-signature,320ms) var(--ease),translate var(--intro-signature-duration,320ms) var(--intro-signature,320ms) var(--ease),rotate var(--intro-signature-duration,320ms) var(--intro-signature,320ms) var(--ease);clip-path:inset(0);opacity:1;translate:0 0;rotate:0deg}
 @media(max-width:640px){.brand-intro__content{gap:14px}.brand-intro__avatar-motion{width:clamp(104px,31vw,128px)}.brand-intro__name{font-size:clamp(48px,13vw,64px)}.brand-intro__role{font-size:10px;letter-spacing:.19em}.brand-intro__decor .intro-ui,.brand-intro__decor .chip-c,.brand-intro__decor .intro-spark,.brand-intro__decor .intro-pen{display:none}.intro-chip{width:55px;height:45px;font-size:8px}.intro-pointer{font-size:38px}.intro-type{font-size:20px!important}.intro-toggle{scale:.8}}
 @media(prefers-reduced-motion:reduce){.brand-intro__avatar-float{animation:none}.brand-intro__avatar-motion,.brand-intro__letter,.brand-intro__role{animation:none!important;opacity:1;transform:none}.brand-intro__decor>span{animation:none!important;opacity:1;transform:none;translate:0 0}.brand-intro-exiting .brand-intro__content{transform:none}.intro-ready .bar,.intro-ready .prop,.intro-ready .signature{transition:none!important}}
 
@@ -160,41 +128,56 @@ body.is-intro .bar,body.is-intro .section-label{transition-delay:0ms}
 body.brand-intro-exiting .brand-intro{opacity:0;transform:scale(1.03);background-color:var(--paper);transition:opacity var(--intro-transition,700ms) cubic-bezier(.22,.7,.25,1),transform var(--intro-transition,700ms) cubic-bezier(.22,.7,.25,1),visibility 0s linear var(--intro-transition,700ms)}
 body.brand-intro-exiting .brand-intro__content{opacity:1;transform:none;transition:none}
 body.brand-intro-exiting .brand-intro__decor>span{translate:0 0;scale:1;opacity:1;transition:none}
-.intro-ready .prop{transition-duration:var(--intro-home-duration,700ms)}
-.intro-ready .identity{transition-delay:var(--intro-identity,0ms)}
-.intro-ready .ticket{transition-delay:var(--intro-ticket,70ms)}
-.intro-ready .record{transition-delay:var(--intro-record,120ms)}
-.intro-ready .folder{transition-delay:var(--intro-folder,170ms)}
-.intro-ready .pixel{transition-delay:var(--intro-pixel,210ms)}
-.intro-ready .terminal{transition-delay:var(--intro-terminal,250ms)}
-.intro-ready .signature{transition:clip-path var(--intro-home-duration,700ms) var(--intro-signature,220ms) var(--ease),opacity var(--intro-home-duration,700ms) var(--intro-signature,220ms) var(--ease),translate var(--intro-home-duration,700ms) var(--intro-signature,220ms) var(--ease),rotate var(--intro-home-duration,700ms) var(--intro-signature,220ms) var(--ease);clip-path:inset(0);opacity:1;translate:0 0;rotate:0deg}
 body.brand-intro-hidden .brand-intro{visibility:hidden;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.brand-intro,body.brand-intro-exiting .brand-intro{transform:none;transition:none!important}.intro-ready .prop{transition:none!important}}
 
-/* Slow, staggered desk reveal. These rules only run while the home is entering. */
-html.intro-pending .identity,body.is-intro .identity{translate:-50px 60px;rotate:-4deg;scale:.97}
-html.intro-pending .ticket,body.is-intro .ticket{translate:40px -50px;rotate:4deg;scale:.985}
-html.intro-pending .record,body.is-intro .record{translate:0 40px;rotate:-3deg;scale:.97}
-html.intro-pending .folder,body.is-intro .folder{translate:40px 0;rotate:3deg;scale:.985}
-html.intro-pending .pixel,body.is-intro .pixel{translate:-35px 35px;rotate:-3deg;scale:.94}
-html.intro-pending .terminal,body.is-intro .terminal{translate:35px 30px;rotate:2deg;scale:.98}
-html.intro-pending .signature,body.is-intro .signature{translate:0 14px;rotate:2deg;scale:.98;clip-path:inset(0 100% 0 0);opacity:0}
-html.intro-pending .record .disc,body.is-intro .record .disc{rotate:-8deg}
-body.is-intro .terminal>*{opacity:0}
-.home-entry-running .identity{--home-entry-delay:var(--intro-identity,0ms);--home-entry-duration:var(--intro-identity-duration,1000ms)}
-.home-entry-running .ticket{--home-entry-delay:var(--intro-ticket,150ms);--home-entry-duration:var(--intro-ticket-duration,1000ms)}
-.home-entry-running .record{--home-entry-delay:var(--intro-record,300ms);--home-entry-duration:var(--intro-record-duration,1000ms)}
-.home-entry-running .folder{--home-entry-delay:var(--intro-folder,450ms);--home-entry-duration:var(--intro-folder-duration,950ms)}
-.home-entry-running .pixel{--home-entry-delay:var(--intro-pixel,600ms);--home-entry-duration:var(--intro-pixel-duration,900ms)}
-.home-entry-running .terminal{--home-entry-delay:var(--intro-terminal,750ms);--home-entry-duration:var(--intro-terminal-duration,1000ms)}
-.home-entry-running .signature{--home-entry-delay:var(--intro-signature,900ms);--home-entry-duration:var(--intro-signature-duration,900ms)}
-.home-entry-running .prop{transition:opacity var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),translate var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),rotate var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),scale var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),transform var(--motion) var(--ease) 0ms,box-shadow var(--quick) var(--ease) 0ms;opacity:1;translate:0 0;rotate:0deg;scale:1}
-.home-entry-running .signature{transition:clip-path var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),opacity var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),translate var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),rotate var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),scale var(--home-entry-duration) cubic-bezier(.4,0,.2,1) var(--home-entry-delay),transform var(--motion) var(--ease) 0ms;clip-path:inset(0);opacity:1;translate:0 0;rotate:0deg;scale:1}
-.home-entry-running .record .disc{transition:rotate var(--intro-record-duration,1000ms) cubic-bezier(.4,0,.2,1) var(--intro-record,300ms);rotate:0deg}
-.home-entry-running .terminal>*{opacity:1;transition:opacity 300ms var(--ease) calc(var(--intro-terminal,750ms) + 550ms)}
-.home-entry-running .folder-icon{animation:folder-gentle-settle 190ms cubic-bezier(.4,0,.2,1) calc(var(--intro-folder,450ms) + var(--intro-folder-duration,950ms) - 190ms) both}
-@keyframes folder-gentle-settle{0%,100%{scale:1}42%{scale:1.02}76%{scale:.995}}
-@media(prefers-reduced-motion:reduce){.home-entry-running .prop,.home-entry-running .signature,.home-entry-running .record .disc{transition:none!important}.home-entry-running .folder-icon{animation:none!important}.home-entry-running .terminal>*{transition:none!important}}
+/* Individual entry transforms compose with the desk props' hover and drag transform. */
+html.intro-pending .desk > .prop,
+html.intro-pending .bar,
+html.intro-pending .hero > .section-label { opacity: 0; }
+
+.desk > .prop { will-change: auto; }
+.brand-intro-active .desk > .prop,
+.home-entry-running .desk > .prop { will-change: transform; }
+.home-entry-running .desk > .prop {
+  --entry-ease: cubic-bezier(.22, 1, .36, 1);
+  animation: desk-entry-motion var(--intro-home-duration) var(--entry-ease) var(--entry-delay) backwards,
+    desk-entry-opacity var(--intro-home-duration) var(--entry-ease) var(--entry-delay) backwards;
+}
+.home-entry-running .desk > .identity { --entry-offset: -50px 60px; --entry-angle: -4deg; --entry-scale: .97; --entry-delay: var(--intro-identity); }
+.home-entry-running .desk > .ticket { --entry-offset: 40px -50px; --entry-angle: 4deg; --entry-scale: .985; --entry-delay: var(--intro-ticket); }
+.home-entry-running .desk > .record { --entry-offset: 0px 40px; --entry-angle: -3deg; --entry-scale: .97; --entry-delay: var(--intro-record); }
+.home-entry-running .desk > .folder { --entry-offset: 40px 0px; --entry-angle: 3deg; --entry-scale: .985; --entry-delay: var(--intro-folder); }
+.home-entry-running .desk > .pixel { --entry-offset: -35px 35px; --entry-angle: -3deg; --entry-scale: .94; --entry-delay: var(--intro-pixel); }
+.home-entry-running .desk > .terminal { --entry-offset: 35px 30px; --entry-angle: 2deg; --entry-scale: .98; --entry-delay: var(--intro-terminal); }
+.home-entry-running .desk > .signature {
+  --entry-offset: 0px 14px; --entry-angle: 2deg; --entry-scale: .98; --entry-delay: var(--intro-signature);
+  will-change: transform, clip-path;
+  animation: desk-entry-motion var(--intro-home-duration) var(--entry-ease) var(--entry-delay) backwards,
+    desk-entry-opacity var(--intro-home-duration) var(--entry-ease) var(--entry-delay) backwards,
+    desk-entry-signature var(--intro-home-duration) var(--entry-ease) var(--entry-delay) backwards;
+}
+.home-entry-running .record:not([data-playing]) .disc {
+  animation: desk-entry-disc var(--intro-home-duration) cubic-bezier(.22, 1, .36, 1) var(--intro-record) backwards;
+}
+.home-entry-running .terminal > * {
+  animation: desk-entry-opacity 300ms var(--ease) calc(var(--intro-terminal) + 410ms) backwards;
+}
+.home-entry-running .bar { animation: desk-entry-label 350ms var(--ease) var(--intro-nav) backwards; }
+.home-entry-running .hero > .section-label { animation: desk-entry-label 350ms var(--ease) var(--intro-section-label) backwards; }
+
+@keyframes desk-entry-motion {
+  from { translate: var(--entry-offset); rotate: var(--entry-angle); scale: calc(var(--object-scale, 1) * var(--entry-scale)); }
+  to { translate: 0 0; rotate: 0deg; scale: var(--object-scale, 1); }
+}
+@keyframes desk-entry-opacity { from { opacity: 0; } to { opacity: 1; } }
+@keyframes desk-entry-signature { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes desk-entry-disc { from { rotate: -8deg; } to { rotate: 0deg; } }
+@keyframes desk-entry-label { from { opacity: 0; translate: 0 -12px; } to { opacity: 1; translate: 0 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-entry-running :is(.desk > .prop, .record .disc, .terminal > *, .bar, .hero > .section-label) { animation: none; }
+}
 
 /* Wide desktop canvas: spread the existing collage across the first viewport. */
 @media(min-width:641px){
@@ -290,7 +273,6 @@ body.is-intro .terminal>*{opacity:0}
   .signature{left:40%;top:86%;--object-scale:.95;scale:var(--object-scale)}
   .pixel{left:1%;right:auto;top:auto;bottom:clamp(72px,11svh,96px);width:clamp(150px,10vw,180px);height:clamp(150px,10vw,180px);aspect-ratio:1;padding:0;border-radius:12px}
   .pixel>svg{height:clamp(98px,6.5vw,116px);width:auto;max-height:65%;}
-  .intro-ready .prop,.home-entry-running .prop,.home-entry-running .signature{scale:var(--object-scale,1)}
 }
 
 /* Balanced desktop collage: positions are normalized to the live hero canvas. */
@@ -363,4 +345,3 @@ body.is-intro .terminal>*{opacity:0}
 @media(prefers-reduced-motion:reduce){
   .folder-tools>*,.folder-front{transition:none!important}
 }
-

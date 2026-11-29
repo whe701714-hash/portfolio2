@@ -11,7 +11,13 @@ const viewer = select('#viewer');
 const note = select('.desk-note');
 const desk = select('.desk');
 const pinboard = select('.pinboard');
-const introTiming = {avatarDelay: 0, avatarDuration: 1300, lettersDelay: 80, letterDuration: 800, letterStagger: 165, subtitleDelay: 900, subtitleDuration: 450, hold: 600, transitionStart: 2100, transition: 700, settle: 600, homeDuration: 1800, identity: 0, identityDuration: 1000, ticket: 150, ticketDuration: 1000, record: 300, recordDuration: 1000, folder: 450, folderDuration: 950, pixel: 600, pixelDuration: 900, terminal: 750, terminalDuration: 1000, signature: 900, signatureDuration: 900, nav: 220, sectionLabel: 300, total: 3400, failSafe: 4200};
+const introTiming = {
+  avatarDelay: 0, avatarDuration: 1300, lettersDelay: 80, letterDuration: 800,
+  letterStagger: 165, subtitleDelay: 900, subtitleDuration: 450, transitionStart: 2100,
+  transition: 700, homeDuration: 820, identity: 0, ticket: 60, record: 120,
+  folder: 180, pixel: 240, terminal: 300, signature: 360, nav: 220, sectionLabel: 300,
+  terminalText: 1750, total: 3400, failSafe: 4200
+};
 let introTimers = [];
 let homeIntroStarted = false;
 let introCompleted = false;
@@ -64,9 +70,20 @@ function startHomeIntro() {
   if (homeIntroStarted) return;
   homeIntroStarted = true;
   document.documentElement.classList.remove('brand-intro-pending', 'intro-pending');
-  document.body.classList.add('is-intro', 'intro-ready', 'home-entry-running');
+  document.body.classList.add('home-entry-running');
+  const signature = select('.desk > .signature');
+  const finish = () => {
+    clearTimeout(fallback);
+    signature.removeEventListener('animationend', onAnimationEnd);
+    document.body.classList.remove('home-entry-running');
+    window.dispatchEvent(new Event('homeentryend'));
+  };
+  const onAnimationEnd = event => {
+    if (event.target === signature && event.animationName === 'desk-entry-motion') finish();
+  };
+  const fallback = setTimeout(finish, introTiming.signature + introTiming.homeDuration + 120);
+  signature.addEventListener('animationend', onAnimationEnd);
   window.dispatchEvent(new Event('brandintroend'));
-  setTimeout(() => document.body.classList.remove('is-intro', 'intro-ready', 'home-entry-running'), introTiming.homeDuration);
 }
 
 function finishBrandIntro() {
@@ -96,10 +113,7 @@ function animateIntro() {
   }
   select('.brand-intro').setAttribute('aria-hidden', 'false');
   document.body.classList.add('brand-intro-active');
-  requestAnimationFrame(() => {
-    document.body.classList.add('brand-intro-play');
-    document.body.classList.add('is-intro');
-  });
+  requestAnimationFrame(() => document.body.classList.add('brand-intro-play'));
   introTimers.push(setTimeout(() => {
     document.body.classList.add('brand-intro-exiting');
     startHomeIntro();
@@ -296,7 +310,7 @@ function initHeroInteractions() {
   photo.addEventListener('click', event => { event.stopPropagation(); scrollToSection('#about'); });
   identity.addEventListener('keydown', event => { if(event.key==='Enter'||event.key===' '){event.preventDefault();shoot();} });
   if(reducedMotion) identity.classList.add('photo-ready');
-  else if(document.body.classList.contains('brand-intro-active')) window.addEventListener('brandintroend', () => setTimeout(shoot, 950), {once:true});
+  else if(document.body.classList.contains('brand-intro-active')) window.addEventListener('homeentryend', shoot, {once:true});
   else setTimeout(shoot, 1050);
   select('.memo').addEventListener('click', () => {
     const memo = select('.memo');
@@ -326,9 +340,11 @@ function initTerminal() {
     if (started) return;
     started = true;
     const outputIntro = () => typeTerminal(`whoami\n${profile.role} / ${profile.name}\n\ninterests\nUI/UX · 数字体验 · 原型`, 12);
-    const outputAfterTerminalSettles = () => setTimeout(outputIntro, introTiming.terminal + introTiming.terminalDuration);
-    if (document.body.classList.contains('brand-intro-active')) window.addEventListener('brandintroend', outputAfterTerminalSettles, {once: true});
-    else if (document.body.classList.contains('home-entry-running')) outputAfterTerminalSettles();
+    if (document.documentElement.classList.contains('intro-pending')) {
+      window.addEventListener('brandintroend', () => setTimeout(outputIntro, introTiming.terminalText), {once: true});
+    } else if (document.body.classList.contains('home-entry-running')) {
+      window.addEventListener('homeentryend', outputIntro, {once: true});
+    }
     else outputIntro();
   };
   new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && start()), {threshold: .5}).observe(terminal);

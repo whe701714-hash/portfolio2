@@ -20,14 +20,19 @@ const actions = {
 
 if (desk) {
   const atlas = new Image();
+  atlas.fetchPriority = 'low';
   atlas.src = new URL('./assets/desk-dog.webp?v=tail-frames', import.meta.url);
-  const introReady = document.documentElement.classList.contains('intro-pending')
+  const hasIntro = document.documentElement.classList.contains('intro-pending');
+  const introReady = hasIntro
     ? new Promise(resolve => window.addEventListener('brandintroend', resolve, { once: true }))
     : Promise.resolve();
-  Promise.all([atlas.decode(), introReady]).then(() => mountPet(desk, atlas.src)).catch(console.error);
+  const deskReady = hasIntro
+    ? new Promise(resolve => window.addEventListener('homeentryend', resolve, { once: true }))
+    : Promise.resolve();
+  Promise.all([atlas.decode(), introReady]).then(() => mountPet(desk, atlas.src, deskReady)).catch(console.error);
 }
 
-function mountPet(desk, atlasUrl) {
+function mountPet(desk, atlasUrl, deskReady) {
   const layer = document.createElement('div');
   layer.className = 'desk-pet';
   layer.innerHTML = `
@@ -43,6 +48,7 @@ function mountPet(desk, atlasUrl) {
   let facing = 1, ballSpeed = 0, turn = 0, target = 0, contact = false;
   let state, age, duration, frame, previousTime, request = 0;
   let visible = true;
+  let canPlay = false;
 
   function layout() {
     const width = desk.clientWidth;
@@ -130,7 +136,7 @@ function mountPet(desk, atlasUrl) {
     }
     if (state === 'enter') {
       move(target, Math.max(25, (target - x) * 3.5), dt);
-      if (target - x < 2) start('watch', .8);
+      if (target - x < 2) start(canPlay ? 'watch' : 'settle', .8);
     }
     if (state === 'walk') {
       move(target, size * .38, dt);
@@ -154,6 +160,7 @@ function mountPet(desk, atlasUrl) {
     }
     if (state !== 'enter' && age >= duration) {
       if (reduced.matches) start('idle', Infinity);
+      else if (!canPlay) start('settle', Infinity);
       else if (state === 'idle' || state === 'nudge') decide();
       else start('idle', random(.7, 2.2));
     }
@@ -162,7 +169,7 @@ function mountPet(desk, atlasUrl) {
   }
 
   function run() {
-    if (!request && visible && !document.hidden && (!reduced.matches || state !== 'idle')) {
+    if (!request && visible && !document.hidden && state !== 'settle' && (!reduced.matches || state !== 'idle')) {
       request = requestAnimationFrame(tick);
     }
   }
@@ -228,6 +235,14 @@ function mountPet(desk, atlasUrl) {
     run();
   });
   start(reduced.matches ? 'idle' : 'enter', Infinity);
+  deskReady.then(() => {
+    canPlay = true;
+    if (state === 'settle') {
+      start('watch', .8);
+      previousTime = undefined;
+      run();
+    }
+  });
   layout();
   if (!reduced.matches) x = -size / 2;
   render();
