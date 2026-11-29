@@ -279,3 +279,6 @@ body.is-intro .terminal>*{opacity:0}
 .pixel:focus-visible{outline:2px solid #4055a1;outline-offset:4px}
 @media(max-width:640px){.pixel::after{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.pixel,.pixel::after{transition:none!important}}
+
+.pixel.prop:active:not(.is-dragging){transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(.97)}
+.pixel.prop.is-dragging:active{transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(var(--hover-scale))}
