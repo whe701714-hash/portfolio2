@@ -197,11 +197,28 @@ html.intro-pending .hero > .section-label { opacity: 0; }
 
 /* Vector instant camera replaces only the former identity pass. */
 .identity.camera{width:clamp(240px,24vw,300px);height:500px;max-width:none;padding:0;overflow:visible;background:transparent;perspective:none}
+/* Keep the photo stationary while the camera body responds to the pointer. */
+.identity.camera:hover:not(:focus-visible) {
+  --hover-y: 0px;
+  --hover-scale: 1;
+  --hover-angle: 0deg;
+}
 .camera-body{position:absolute;inset:0 auto auto 0;width:100%;height:190px;border-radius:24px 24px 20px 20px;background:#b8d5fa;box-shadow:0 13px 24px #31436c16;z-index:3;transition:translate 300ms var(--ease)}
 .camera-body:before{content:"";position:absolute;left:9%;right:9%;top:14px;height:17px;border-radius:9px;background:#d8e8ff}
 .camera-top{position:absolute;left:12%;right:12%;top:37px;height:34px;display:flex;align-items:center;gap:14px}
 .camera-viewfinder{width:48px;height:27px;border-radius:8px;background:#eaf2ff;box-shadow:inset 0 4px #a6c8f2}
 .camera-flash{width:38px;height:27px;border-radius:8px;background:#fff9e9;box-shadow:0 0 0 0 #fff8d9;transition:box-shadow 180ms ease}
+.camera-flash { position: relative; }
+.camera-hover-glow {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 64px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, #fff 0 16%, #fffffff5 25%, #fff5c9aa 43%, #fff5c900 69%);
+  opacity: 0;
+  pointer-events: none;
+}
 .camera-shutter{margin-left:auto;width:28px;height:28px;border:0;border-radius:50%;background:#f5b8cc;box-shadow:inset 0 -4px #e99ab3;transition:transform 140ms ease,filter 140ms ease}
 .camera-lens{position:absolute;left:50%;top:78px;width:95px;height:95px;transform:translateX(-50%);border-radius:50%;background:#4055a1;display:grid;place-items:center;box-shadow:inset 0 0 0 10px #5367b2,0 5px 10px #31436c22}
 .camera-lens i{width:36px;height:36px;border-radius:50%;background:#f5b8cc;box-shadow:0 0 0 8px #626db1}

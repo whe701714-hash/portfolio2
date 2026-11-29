@@ -294,9 +294,11 @@ function initHeroInteractions() {
   ];
   select('.reset-layout').addEventListener('click', () => resetters.forEach(reset => reset()));
   const photo = select('.polaroid');
+  const cancelHoverFlash = initCameraHoverFlash(identity);
   let shooting = false;
   const shoot = () => {
     if (shooting) return;
+    cancelHoverFlash();
     shooting = true;
     identity.classList.remove('photo-ready','shooting','photo-free');
     identity.classList.add('camera-shooting');
@@ -317,6 +319,53 @@ function initHeroInteractions() {
     const flipped = memo.classList.toggle('is-flipped');
     memo.setAttribute('aria-pressed', String(flipped));
   });
+}
+
+function initCameraHoverFlash(camera) {
+  const body = camera.querySelector('.camera-body');
+  const glow = document.createElement('span');
+  glow.className = 'camera-hover-glow';
+  glow.setAttribute('aria-hidden', 'true');
+  body.querySelector('.camera-flash').append(glow);
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const ease = 'cubic-bezier(.22, 1, .36, 1)';
+  let lastFlash = -Infinity;
+  let animations = [];
+  const cancel = () => {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+  };
+
+  body.addEventListener('pointerenter', event => {
+    if (event.pointerType !== 'mouse' || event.buttons || motionPreference.matches ||
+        camera.matches('.is-dragging, .camera-shooting') ||
+        document.documentElement.classList.contains('intro-pending') ||
+        document.body.matches('.brand-intro-active, .home-entry-running')) return;
+
+    const now = performance.now();
+    if (now - lastFlash < 1200) return;
+    lastFlash = now;
+    cancel();
+    animations = [
+      body.animate([
+        { scale: 1, offset: 0, easing: ease },
+        { scale: .985, offset: 100 / 600 },
+        { scale: .985, offset: 450 / 600, easing: ease },
+        { scale: 1, offset: 1 }
+      ], 600),
+      glow.animate([
+        { opacity: 0, transform: 'scale(.45)', offset: 0 },
+        { opacity: 0, transform: 'scale(.45)', offset: 100 / 600 },
+        { opacity: 1, transform: 'scale(.72)', offset: 110 / 600 },
+        { opacity: .92, transform: 'scale(.78)', offset: 180 / 600, easing: ease },
+        { opacity: 0, transform: 'scale(1)', offset: 450 / 600 },
+        { opacity: 0, transform: 'scale(1)', offset: 1 }
+      ], 600)
+    ];
+  });
+  camera.addEventListener('pointerdown', cancel);
+  motionPreference.addEventListener('change', cancel);
+  return cancel;
 }
 
 function typeTerminal(text, delay = 16) {
