@@ -298,3 +298,28 @@ body.is-intro .terminal>*{opacity:0}
 }
 
 @media(min-width:641px){.signature{top:86%}}
+
+
+/* Balanced desktop collage: positions are normalized to the live hero canvas. */
+@media(min-width:641px){
+  .hero.wrap{width:min(1500px,calc(100% - 64px));padding-top:clamp(4px,1vh,10px)}
+  .hero>.section-label{margin-bottom:4px}
+  .desk{width:100%;max-width:none;height:clamp(530px,calc(100svh - 70px),1020px);margin:0;overflow:visible}
+  .pixel{left:2.5%;right:auto;top:12%;bottom:auto;width:clamp(150px,10vw,180px);height:clamp(150px,10vw,180px);aspect-ratio:1;--angle:-8deg}
+  .identity.camera{left:20%;top:7%;width:clamp(240px,22vw,300px);--object-scale:.9;scale:var(--object-scale)}
+  .ticket{left:48%;top:5%;width:30%;--object-scale:.9;scale:var(--object-scale)}
+  .record{left:47%;top:30%;width:19%;--object-scale:.95;scale:var(--object-scale)}
+  .folder{left:81%;top:6%;width:14%;--object-scale:1;scale:var(--object-scale)}
+  .terminal{left:72%;top:40%;width:25%;--object-scale:.9;scale:var(--object-scale)}
+  .signature{left:36%;top:76%;--object-scale:.95;scale:var(--object-scale)}
+  .reset-layout{right:1%;bottom:clamp(18px,3svh,28px)}
+}
+@media(min-width:641px) and (max-width:900px){
+  .identity.camera{left:18%;width:clamp(228px,22vw,260px)}
+  .pixel{left:2%;width:clamp(144px,17vw,156px);height:clamp(144px,17vw,156px)}
+  .ticket{left:47%;width:31%}
+  .record{left:46%;top:38%;width:20%}
+  .folder{left:82%;width:13%}
+  .terminal{left:72%;top:40%;width:25%}
+  .signature{left:35%;top:76%}
+}
