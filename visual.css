@@ -296,3 +296,5 @@ body.is-intro .terminal>*{opacity:0}
   .pixel>svg{height:clamp(98px,6.5vw,116px);width:auto;max-height:65%}
   .intro-ready .prop,.home-entry-running .prop,.home-entry-running .signature{scale:var(--object-scale,1)}
 }
+
+@media(min-width:641px){.signature{top:80%}}
