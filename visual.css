@@ -266,3 +266,16 @@ body.is-intro .terminal>*{opacity:0}
 .camera-composition{position:absolute;inset:0;width:100%;height:100%;transform:scale(.94) translateY(26px);transform-origin:50% 0;}
 @media(max-width:640px){.camera-composition{transform:scale(.95) translateY(22px)}}
 @media(min-width:641px){.pixel{left:0%;top:64%}}
+
+
+/* Figma portfolio shortcut: keep the existing draggable mint tile geometry. */
+.pixel{overflow:visible;display:grid;place-items:center;cursor:pointer;transition:transform 280ms cubic-bezier(.4,0,.2,1),box-shadow 280ms cubic-bezier(.4,0,.2,1)}
+.pixel::before{content:none}
+.pixel>svg{display:block;height:60%;width:auto;overflow:visible;pointer-events:none}
+.pixel.prop:is(:hover,:focus-visible){--hover-y:-5px;--hover-scale:1.06;--hover-angle:calc(var(--angle) * -.35);z-index:30}
+.pixel.prop.is-pressed{--hover-scale:.97}
+.pixel::after{content:"View my Figma portfolio";position:absolute;left:0;bottom:calc(100% + 9px);width:max-content;padding:5px 9px;border-radius:999px;background:#fff;color:#333b49;font:11px/1.2 var(--mono);box-shadow:0 4px 12px #31436c12;opacity:0;translate:0 4px;pointer-events:none;transition:opacity 280ms cubic-bezier(.4,0,.2,1),translate 280ms cubic-bezier(.4,0,.2,1)}
+.pixel.prop:is(:hover,:focus-visible)::after{opacity:1;translate:0 0}
+.pixel:focus-visible{outline:2px solid #4055a1;outline-offset:4px}
+@media(max-width:640px){.pixel::after{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.pixel,.pixel::after{transition:none!important}}
