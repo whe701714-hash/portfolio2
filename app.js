@@ -241,6 +241,13 @@ function initHeroInteractions() {
   const record = select('.record');
   const folderElement = select('.folder');
   const pixel = select('.pixel');
+  const figmaUrl = (() => {
+    try {
+      const url = new URL(profile.figmaPortfolioUrl);
+      return url.protocol === 'https:' && (url.hostname === 'figma.com' || url.hostname.endsWith('.figma.com')) ? url.href : '';
+    } catch { return ''; }
+  })();
+  pixel.setAttribute('aria-disabled', String(!figmaUrl));
   const terminal = select('.terminal');
   const resetters = [
     attachDrag(identity, desk),
@@ -262,8 +269,12 @@ function initHeroInteractions() {
       }, reducedMotion ? 0 : 260);
     }),
     attachDrag(pixel, desk, () => {
-      const alternate = pixel.classList.toggle('pixel-alt');
-      pixel.setAttribute('aria-pressed', String(alternate));
+      if (!figmaUrl) {
+        note.textContent = 'Figma 作品集链接待配置。';
+        note.hidden = false;
+        return;
+      }
+      window.open(figmaUrl, '_blank', 'noopener,noreferrer');
     }),
     attachDrag(terminal, desk)
   ];
