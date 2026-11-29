@@ -253,20 +253,18 @@ body.is-intro .terminal>*{opacity:0}
 .identity.photo-free .polaroid{z-index:4}
 @media(max-width:640px){
   .identity.camera{height:500px}
-  .camera-body{top:225px;height:170px}
+  .camera-body{top:225px}
   .polaroid{--photo-ready-y:-90px;top:102px;height:238px;translate:0 142px}
-  .identity.shooting .polaroid,.identity.photo-ready .polaroid{translate:0 var(--photo-ready-y)}
+  .identity.shooting .polaroid,.identity.photo-ready .polaroid{translate:0 -90px}
 }
 @media(prefers-reduced-motion:reduce){
   .identity.photo-ready .polaroid{translate:0 var(--photo-ready-y,-145px)}
 }
 
-
-/* Fit the instant-camera assembly below the hero label without changing its feed motion. */
+/* Fit the full instant-camera assembly below the hero label without changing its feed motion. */
 .camera-composition{position:absolute;inset:0;width:100%;height:100%;transform:scale(.94) translateY(26px);transform-origin:50% 0;}
 @media(max-width:640px){.camera-composition{transform:scale(.95) translateY(22px)}}
 @media(min-width:641px){.pixel{left:0%;top:64%}}
-
 
 /* Figma portfolio shortcut: keep the existing draggable mint tile geometry. */
 .pixel{overflow:visible;display:grid;place-items:center;cursor:pointer;transition:transform 280ms cubic-bezier(.4,0,.2,1),box-shadow 280ms cubic-bezier(.4,0,.2,1)}
@@ -274,15 +272,13 @@ body.is-intro .terminal>*{opacity:0}
 .pixel>svg{display:block;height:60%;width:auto;overflow:visible;pointer-events:none}
 .pixel.prop:is(:hover,:focus-visible){--hover-y:-5px;--hover-scale:1.06;--hover-angle:calc(var(--angle) * -.35);z-index:30}
 .pixel.prop.is-pressed{--hover-scale:.97}
+.pixel.prop:active:not(.is-dragging){transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(.97)}
+.pixel.prop.is-dragging:active{transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(var(--hover-scale))}
 .pixel::after{content:"View my Figma portfolio";position:absolute;left:0;bottom:calc(100% + 9px);width:max-content;padding:5px 9px;border-radius:999px;background:#fff;color:#333b49;font:11px/1.2 var(--mono);box-shadow:0 4px 12px #31436c12;opacity:0;translate:0 4px;pointer-events:none;transition:opacity 280ms cubic-bezier(.4,0,.2,1),translate 280ms cubic-bezier(.4,0,.2,1)}
 .pixel.prop:is(:hover,:focus-visible)::after{opacity:1;translate:0 0}
 .pixel:focus-visible{outline:2px solid #4055a1;outline-offset:4px}
 @media(max-width:640px){.pixel::after{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.pixel,.pixel::after{transition:none!important}}
-
-.pixel.prop:active:not(.is-dragging){transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(.97)}
-.pixel.prop.is-dragging:active{transform:translate3d(var(--drag-x),calc(var(--drag-y) + var(--hover-y)),0) rotate(calc(var(--angle) + var(--hover-angle))) scale(var(--hover-scale))}
-
 
 /* Desktop object proportions and spacing for the enlarged square Figma entry. */
 @media(min-width:641px){
@@ -291,14 +287,11 @@ body.is-intro .terminal>*{opacity:0}
   .record{top:31%;--object-scale:.95;scale:var(--object-scale)}
   .folder{--object-scale:1;scale:var(--object-scale)}
   .terminal{--object-scale:.9;scale:var(--object-scale)}
-  .signature{left:40%;--object-scale:.95;scale:var(--object-scale)}
+  .signature{left:40%;top:86%;--object-scale:.95;scale:var(--object-scale)}
   .pixel{left:1%;right:auto;top:auto;bottom:clamp(72px,11svh,96px);width:clamp(150px,10vw,180px);height:clamp(150px,10vw,180px);aspect-ratio:1;padding:0;border-radius:12px}
-  .pixel>svg{height:clamp(98px,6.5vw,116px);width:auto;max-height:65%}
+  .pixel>svg{height:clamp(98px,6.5vw,116px);width:auto;max-height:65%;}
   .intro-ready .prop,.home-entry-running .prop,.home-entry-running .signature{scale:var(--object-scale,1)}
 }
-
-@media(min-width:641px){.signature{top:86%}}
-
 
 /* Balanced desktop collage: positions are normalized to the live hero canvas. */
 @media(min-width:641px){
@@ -323,3 +316,51 @@ body.is-intro .terminal>*{opacity:0}
   .terminal{left:72%;top:40%;width:25%}
   .signature{left:35%;top:76%}
 }
+
+/* Projects folder opens like a small working folder; artwork remains inside its drag target. */
+.folder{overflow:visible;isolation:isolate}
+.folder-icon{overflow:visible;isolation:isolate;perspective:760px;transform-style:preserve-3d}
+.folder-icon::before{z-index:0}
+.folder-interior{position:absolute;z-index:1;inset:9% 6% 8%;border-radius:4px;background:#efce5d;box-shadow:inset 0 3px 8px #d3a83424;pointer-events:none}
+.folder-tools{position:absolute;z-index:2;inset:0;display:block;pointer-events:none;transform-style:preserve-3d}
+.folder-tools>*{position:absolute;display:block;opacity:0;pointer-events:none;will-change:transform,opacity;transition:transform 470ms cubic-bezier(.4,0,.2,1) var(--close-delay),opacity 220ms ease var(--close-delay)}
+.folder-sheet{left:28%;top:-8%;width:34%;height:82%;border-radius:4px;background:#fff9e9;box-shadow:0 5px 12px #4055a119;transform:translateY(52%) rotate(-8deg);--open-delay:80ms;--close-delay:210ms}
+.sheet-toolbar{position:absolute;left:10%;right:10%;top:9%;height:12%;border-radius:3px;background:#dce9ff}
+.sheet-module{position:absolute;display:block;border-radius:3px}
+.sheet-module-a{left:11%;top:29%;width:34%;height:34%;background:#b8d5fa}
+.sheet-module-b{right:10%;top:29%;width:34%;height:15%;background:#f5b8cc}
+.sheet-module-c{right:10%;top:49%;width:34%;height:14%;background:#e4e3fa}
+.folder-ruler{left:14%;top:-10%;width:10%;height:112%;transform:translateY(50%) rotate(-16deg);transform-origin:50% 84%;filter:drop-shadow(0 4px 7px #4055a11a);--open-delay:160ms;--close-delay:140ms}
+.folder-pencil{left:77%;top:-12%;width:6%;height:92%;border-radius:99px;background:#f5b8cc;box-shadow:inset 0 0 0 1px #e99fb7aa,0 4px 8px #4055a11a;transform:translateY(58%) rotate(13deg);transform-origin:50% 88%;--open-delay:240ms;--close-delay:70ms}
+.pencil-tip{position:absolute;left:0;right:0;bottom:-11%;height:15%;background:#e5b477;clip-path:polygon(0 0,100% 0,50% 100%)}
+.pencil-core{position:absolute;left:38%;right:38%;bottom:-10%;height:11%;background:#53608b;clip-path:polygon(0 0,100% 0,50% 100%)}
+.pencil-eraser{position:absolute;left:0;right:0;top:-7%;height:10%;border-radius:99px;background:#dca0b5}
+.folder-swatches{left:56%;top:-8%;width:31%;height:60%;display:flex!important;align-items:flex-start;gap:5%;padding:5%;border-radius:5px;background:#fff9e9;box-shadow:0 5px 12px #4055a119;transform:translateY(90%) rotate(7deg);--open-delay:320ms;--close-delay:0ms}
+.folder-swatches i{display:block;width:28%;height:42%;border-radius:3px;background:#b8d5fa}
+.folder-swatches i:nth-child(2){background:#f5b8cc}
+.folder-swatches i:nth-child(3){background:#e4e3fa}
+.folder-front{position:absolute;z-index:3;left:0;right:0;top:24%;bottom:0;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#f6d868 0 7%,#f9de79 7%);box-shadow:0 5px 10px #a9822918;transform-origin:50% 100%;transform:translateZ(8px) rotateX(0deg);backface-visibility:visible;transition:transform 780ms cubic-bezier(.2,.8,.25,1) 40ms}
+.folder-pocket{position:absolute;left:10%;right:10%;bottom:10%;height:36%;border-radius:4px;background:#f5d56a;opacity:.58}
+.folder-label{position:relative;z-index:4;display:block}
+.folder.prop:is(:hover,:focus-visible,.is-opening){--hover-y:-5px;--hover-scale:1.025;--hover-angle:calc(var(--angle) * -.25);z-index:35}
+.folder.prop:is(:hover,:focus-visible,.is-opening) .folder-front{transform:translateZ(8px) rotateX(-31deg)}
+.folder.prop:is(:hover,:focus-visible,.is-opening) .folder-tools>*{opacity:1;pointer-events:auto;transition-duration:760ms,240ms;transition-timing-function:cubic-bezier(.2,.78,.25,1),ease;transition-delay:var(--open-delay),var(--open-delay)}
+.folder.prop:is(:hover,:focus-visible,.is-opening) .folder-sheet{transform:translateY(-48%) rotate(-7deg)}
+.folder.prop:is(:hover,:focus-visible,.is-opening) .folder-ruler{transform:translateY(-48%) rotate(-16deg)}
+.folder.prop:is(:hover,:focus-visible,.is-opening) .folder-pencil{transform:translateY(-45%) rotate(13deg)}
+.folder.prop:is(:hover,:focus-visible,.is-opening) .folder-swatches{transform:translateY(-42%) rotate(6deg)}
+.record{left:81%;top:6%;width:19%;--object-scale:.82;scale:var(--object-scale)}
+.folder{left:47%;top:42%;width:14%;--object-scale:1.4;scale:var(--object-scale)}
+@media(min-width:641px) and (max-width:900px){
+  .folder{left:46%;top:42%;width:14%;--object-scale:1.4;scale:var(--object-scale)}
+  .record{left:81%;top:6%;width:17%;--object-scale:.82;scale:var(--object-scale)}
+}
+@media(max-width:640px){
+  .record{left:72%;top:31%;width:24%;--object-scale:.82;scale:var(--object-scale)}
+  .folder{left:74%;top:57%;width:19%;--object-scale:1.1;scale:var(--object-scale)}
+  .folder.prop:is(:hover,:focus-visible,.is-opening){--hover-y:0px;--hover-scale:1;--hover-angle:0deg}
+}
+@media(prefers-reduced-motion:reduce){
+  .folder-tools>*,.folder-front{transition:none!important}
+}
+
