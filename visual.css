@@ -297,4 +297,4 @@ body.is-intro .terminal>*{opacity:0}
   .intro-ready .prop,.home-entry-running .prop,.home-entry-running .signature{scale:var(--object-scale,1)}
 }
 
-@media(min-width:641px){.signature{top:80%}}
+@media(min-width:641px){.signature{top:86%}}
