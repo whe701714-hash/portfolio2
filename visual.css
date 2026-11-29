@@ -244,3 +244,19 @@ body.is-intro .terminal>*{opacity:0}
 @media(min-width:641px){.identity.camera{top:5%}.pixel{width:6.5%;top:72%}}
 @media(max-width:640px){.identity.camera{width:250px;height:450px}.camera-body{height:170px}.camera-lens{top:70px;width:82px;height:82px}.polaroid{top:102px;height:238px}.polaroid-photo{height:164px}.identity.shooting .polaroid{translate:0 88px}.identity.photo-ready .polaroid{translate:0 94px}}
 @media(prefers-reduced-motion:reduce){.polaroid,.polaroid-photo,.camera-body,.camera-shutter{transition:none!important}.identity.camera-shooting .camera-body{animation:none}.identity.photo-ready .polaroid{clip-path:none;opacity:1;translate:0 0}}
+
+/* Top-feed Polaroid: keep the feed behind the camera until the sheet clears the outlet. */
+.camera-body{top:225px;height:180px}
+.camera-exit{top:-5px;bottom:auto;border-radius:7px 7px 0 0}
+.polaroid{--photo-ready-y:-145px;translate:0 155px}
+.identity.shooting .polaroid,.identity.photo-ready .polaroid{translate:0 var(--photo-ready-y)}
+.identity.photo-free .polaroid{z-index:4}
+@media(max-width:640px){
+  .identity.camera{height:500px}
+  .camera-body{top:225px;height:170px}
+  .polaroid{--photo-ready-y:-90px;top:102px;height:238px;translate:0 142px}
+  .identity.shooting .polaroid,.identity.photo-ready .polaroid{translate:0 var(--photo-ready-y)}
+}
+@media(prefers-reduced-motion:reduce){
+  .identity.photo-ready .polaroid{translate:0 var(--photo-ready-y,-145px)}
+}
