@@ -108,6 +108,11 @@ function mountPet(desk) {
     if (nextFrame !== frame) {
       frame = nextFrame;
       sprite.style.backgroundPosition = `${(frame % 6) * 20}% ${Math.floor(frame / 6) * 25}%`;
+      // The seated drawings include an extra curl behind the head. Follow the ear
+      // and shoulder edge here so the single tail at the rump stays visible.
+      sprite.style.clipPath = frame === 24 || frame === 25
+        ? 'polygon(0 52%, 34% 52%, 39% 48%, 40% 40%, 43% 35%, 47% 31%, 54% 27%, 60% 20%, 100% 15%, 100% 100%, 0 100%)'
+        : '';
     }
     dog.style.setProperty('--facing', facing);
     dog.style.transform = `translate3d(${x - size / 2}px,${floor - size * .9}px,0)`;
