@@ -253,7 +253,6 @@ function toggleNote(element, text) {
 
 function initHeroInteractions() {
   const identity = select('.identity');
-  const ticket = select('.ticket');
   const record = select('.record');
   const folderElement = select('.folder');
   const pixel = select('.pixel');
@@ -277,7 +276,6 @@ function initHeroInteractions() {
     attachDrag(identity, desk, (event, pressedTarget) => {
       if (pressedTarget && photo.contains(pressedTarget)) openAboutFromPhoto();
     }),
-    attachDrag(ticket, desk, () => toggleNote(ticket, '设计手记 · 通过研究、原型与界面细节，把复杂问题变成清晰体验。')),
     attachDrag(record, desk, () => {
       const playing = record.toggleAttribute('data-playing');
       closeNote();
