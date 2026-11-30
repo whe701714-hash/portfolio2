@@ -1,5 +1,6 @@
 import {folders,projects,experiments,asset} from './content.js';
 import {profile} from './profile.js';
+import {initSoundToy} from './sound-toy.js';
 
 const select = selector => document.querySelector(selector);
 const selectAll = selector => [...document.querySelectorAll(selector)];
@@ -276,13 +277,7 @@ function initHeroInteractions() {
     attachDrag(identity, desk, (event, pressedTarget) => {
       if (pressedTarget && photo.contains(pressedTarget)) openAboutFromPhoto();
     }),
-    attachDrag(record, desk, () => {
-      const playing = record.toggleAttribute('data-playing');
-      closeNote();
-      record.setAttribute('aria-expanded', String(playing));
-      note.textContent = playing ? '歌单演示正在旋转。可在代码中配置实际音乐链接。' : '歌单演示已暂停。';
-      note.hidden = false;
-    }),
+    attachDrag(record, desk, initSoundToy(record)),
     attachDrag(folderElement, desk, () => {
       folderElement.classList.add('is-opening');
       setTimeout(() => {
