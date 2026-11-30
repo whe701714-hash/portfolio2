@@ -21,7 +21,7 @@
   pointer-events: auto;
   rotate: var(--tilt, 0deg);
 }
-.sticker > svg, .sticker-dog-art {
+.sticker-dog-art {
   display: block;
   width: 100%;
   overflow: visible;
@@ -29,46 +29,57 @@
     drop-shadow(0 2px #fff9ec) drop-shadow(0 -2px #fff9ec) drop-shadow(0 1px #ded2be) drop-shadow(0 3px 3px #41365729);
   transition: transform 340ms var(--sticker-ease);
 }
-.sticker-dog { top: 14%; left: 13%; width: 69%; aspect-ratio: 887 / 576; --order: 0; }
-.sticker-zzz { top: 0; left: 30%; width: 20%; --tilt: -9deg; --order: 1; }
-.sticker-star { top: 9%; left: 4%; width: 13%; --tilt: -11deg; --order: 2; }
-.sticker-paw { top: 13%; right: 2%; width: 16%; --tilt: 14deg; --order: 3; }
-.sticker-bone { bottom: 15%; left: 0; width: 21%; --tilt: -13deg; --order: 4; }
-.sticker-wave { bottom: 7%; right: 0; width: 21%; --tilt: 9deg; --order: 5; }
+.sticker-dog { top: -24%; left: 15%; width: 69%; aspect-ratio: 1; --order: 0; }
+.sticker-zzz { top: -14%; left: 1%; width: 19%; --tilt: -9deg; --order: 1; }
+.sticker-star { top: 20%; left: 0; width: 13%; --tilt: -11deg; --order: 2; }
+.sticker-paw { top: 2%; right: 0; width: 16%; --tilt: 14deg; --order: 3; }
+.sticker-bone { bottom: 22%; left: -2%; width: 19%; --tilt: -13deg; --order: 4; }
+.sticker-wave { bottom: 8%; right: -1%; width: 18%; --tilt: 9deg; --order: 5; }
+@media (min-width: 901px) {
+  .sticker-dog { top: -48%; }
+}
+.sticker > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 3px 3px #41365735);
+  transition: transform 340ms var(--sticker-ease);
+}
 .sticker-dog-art { position: absolute; inset: 0; }
-.sticker-dog-art i {
+.sticker-dog-art > img {
   position: absolute;
   inset: 0;
-  background: url("assets/sticker-puppy.webp") 0 0 / 200% 100% no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
   transition: opacity 740ms var(--sticker-ease);
 }
-.sticker-dog-art .dog-awake,
-.sticker-dog-art .dog-tail { background-position: 100% 0; opacity: 0; }
+.sticker-dog-art .dog-awake, .sticker-dog-art .dog-tail { opacity: 0; }
 .sticker-dog-art .dog-awake {
-  clip-path: polygon(0 0, 59% 0, 59% 30%, 65% 30%, 73% 32%, 80% 39%, 85% 48%, 89% 54%, 100% 54%, 100% 100%, 0 100%);
+  clip-path: polygon(0 0,100% 0,100% 39%,70% 35%,64% 50%,67% 59%,58% 75%,65% 91%,100% 83%,100% 100%,0 100%);
 }
 .sticker-dog-art .dog-tail {
-  clip-path: polygon(58% 0, 100% 0, 100% 57%, 88% 57%, 84% 50%, 79% 42%, 72% 35%, 64% 33%, 58% 33%);
-  transform-origin: 86% 50%;
+  clip-path: polygon(69% 34%,100% 38%,100% 85%,64% 92%,57% 75%,66% 59%,63% 50%);
+  transform-origin: 68% 83%;
 }
 .sticker-dog:is(:hover,:focus-visible) .dog-asleep { opacity: 0; }
 .sticker-dog:is(:hover,:focus-visible) :is(.dog-awake,.dog-tail) { opacity: 1; }
 .sticker-dog:is(:hover,:focus-visible) .dog-tail { animation: sticker-wag 900ms ease-in-out 460ms infinite alternate; }
 .sticker-dog-art { animation: sticker-breathe 4.4s ease-in-out infinite; transform-origin: 50% 89%; }
 .sticker-dog:is(:hover,:focus-visible) .sticker-dog-art { animation-play-state: paused; }
-.sticker-zzz > svg { transition: opacity 700ms ease, transform 700ms var(--sticker-ease); }
-.sticker-zzz:hover > svg { transform: translateY(-3px) scale(1.06); }
-.sticker-dog:is(:hover,:focus-visible) + .sticker-zzz > svg { opacity: 0; transform: scale(.6) translateY(-6px); }
-.sticker-star:hover > svg { transform: scale(1.12) rotate(15deg); animation: sticker-glint 550ms ease both; }
-.sticker-paw:hover > svg { animation: sticker-squish 540ms ease both; }
-.sticker-bone:hover > svg { animation: sticker-rock 620ms ease both; }
-.sticker-wave:hover > svg { animation: sticker-stretch 580ms ease both; }
+.sticker-zzz > img { transition: opacity 700ms ease, transform 700ms var(--sticker-ease); }
+.sticker-zzz:hover > img { transform: translateY(-3px) scale(1.06); }
+.sticker-dog:is(:hover,:focus-visible) + .sticker-zzz > img { opacity: 0; transform: scale(.6) translateY(-6px); }
+.sticker-star:hover > img { transform: scale(1.12) rotate(15deg); animation: sticker-glint 550ms ease both; }
+.sticker-paw:hover > img { animation: sticker-squish 540ms ease both; }
+.sticker-bone:hover > img { animation: sticker-rock 620ms ease both; }
+.sticker-wave:hover > img { animation: sticker-stretch 580ms ease both; }
 .home-entry-running .desk-stickers > .sticker {
   animation: sticker-arrive 620ms var(--sticker-ease) calc(var(--order) * 50ms + 60ms) backwards;
 }
 @keyframes sticker-arrive { from { opacity: 0; transform: translate(11px, 9px) rotate(7deg); } }
 @keyframes sticker-breathe { 50% { translate: 0 -.65px; } }
-@keyframes sticker-wag { from { rotate: -1.5deg; } to { rotate: 1.5deg; } }
+@keyframes sticker-wag { from { rotate: -1deg; } to { rotate: 1deg; } }
 @keyframes sticker-glint { 42% { opacity: .77; } }
 @keyframes sticker-squish { 34% { transform: scale(1.08,.88); } 70% { transform: scale(.98,1.05); } }
 @keyframes sticker-rock { 30% { transform: rotate(-7deg); } 68% { transform: rotate(6deg); } }
@@ -79,5 +90,5 @@
 @media (prefers-reduced-motion:reduce) {
   .desk-stickers *, .home-entry-running .desk-stickers > .sticker { animation: none !important; transition: none !important; }
   .desk-stickers *::before, .desk-stickers *::after { animation: none !important; }
-  .sticker-star:hover > svg, .sticker-zzz:hover > svg { transform: none; }
+  .sticker-star:hover > img, .sticker-zzz:hover > img { transform: none; }
 }
