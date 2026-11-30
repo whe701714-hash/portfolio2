@@ -29,7 +29,7 @@
     drop-shadow(0 2px #fff9ec) drop-shadow(0 -2px #fff9ec) drop-shadow(0 1px #ded2be) drop-shadow(0 3px 3px #41365729);
   transition: transform 340ms var(--sticker-ease);
 }
-.sticker-dog { top: -24%; left: 15%; width: 69%; aspect-ratio: 1; --order: 0; }
+.sticker-dog { top: -24%; left: 15%; width: 69%; margin-top: 12.1%; aspect-ratio: 887 / 576; --order: 0; }
 .sticker-zzz { top: -14%; left: 1%; width: 19%; --tilt: -9deg; --order: 1; }
 .sticker-star { top: 20%; left: 0; width: 13%; --tilt: -11deg; --order: 2; }
 .sticker-paw { top: 2%; right: 0; width: 16%; --tilt: 14deg; --order: 3; }
@@ -56,11 +56,11 @@
 }
 .sticker-dog-art .dog-awake, .sticker-dog-art .dog-tail { opacity: 0; }
 .sticker-dog-art .dog-awake {
-  clip-path: polygon(0 0,100% 0,100% 39%,70% 35%,64% 50%,67% 59%,58% 75%,65% 91%,100% 83%,100% 100%,0 100%);
+  clip-path: polygon(0 0, 59% 0, 59% 30%, 65% 30%, 73% 32%, 80% 39%, 85% 48%, 89% 54%, 100% 54%, 100% 100%, 0 100%);
 }
 .sticker-dog-art .dog-tail {
-  clip-path: polygon(69% 34%,100% 38%,100% 85%,64% 92%,57% 75%,66% 59%,63% 50%);
-  transform-origin: 68% 83%;
+  clip-path: polygon(58% 0, 100% 0, 100% 57%, 88% 57%, 84% 50%, 79% 42%, 72% 35%, 64% 33%, 58% 33%);
+  transform-origin: 86% 50%;
 }
 .sticker-dog:is(:hover,:focus-visible) .dog-asleep { opacity: 0; }
 .sticker-dog:is(:hover,:focus-visible) :is(.dog-awake,.dog-tail) { opacity: 1; }
