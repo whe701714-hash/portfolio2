@@ -1,4 +1,4 @@
-import { vibeProjects } from './vibe-projects.js';
+import { vibeProjects } from './vibe-projects.js?v=two-projects';
 
 export function renderVibeProjects(grid) {
   const element = (tag, className, text) => {

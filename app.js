@@ -1,6 +1,6 @@
 import {folders,projects,experiments,asset} from './content.js';
 import {profile} from './profile.js';
-import {renderVibeProjects} from './vibe-lab.js';
+import {renderVibeProjects} from './vibe-lab.js?v=two-projects';
 import {initSoundToy} from './sound-toy.js';
 
 const select = selector => document.querySelector(selector);
