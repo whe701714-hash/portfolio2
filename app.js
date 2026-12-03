@@ -1,5 +1,6 @@
 import {folders,projects,experiments,asset} from './content.js';
 import {profile} from './profile.js';
+import {renderVibeProjects} from './vibe-lab.js';
 import {initSoundToy} from './sound-toy.js';
 
 const select = selector => document.querySelector(selector);
@@ -17,7 +18,7 @@ const introTiming = {
   letterStagger: 165, subtitleDelay: 900, subtitleDuration: 450, transitionStart: 2100,
   transition: 700, homeDuration: 820, identity: 0, ticket: 60, record: 120,
   folder: 180, pixel: 240, terminal: 300, signature: 360, nav: 220, sectionLabel: 300,
-  terminalText: 1750, total: 3400, failSafe: 4200
+  total: 3400, failSafe: 4200
 };
 let introTimers = [];
 let homeIntroStarted = false;
@@ -167,7 +168,7 @@ function scrollToSection(id) {
 }
 
 function alignInitialAnchor() {
-  if (!['#about', '#work', '#playground'].includes(location.hash)) return;
+  if (!['#about', '#work', '#playground', '#vibe-coding'].includes(location.hash)) return;
   requestAnimationFrame(() => requestAnimationFrame(() => {
     document.querySelector(location.hash)?.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
   }));
@@ -193,7 +194,7 @@ function attachDrag(element, boundsElement, onTap) {
   };
   element.addEventListener('pointerdown', event => {
     if (event.button !== undefined && event.button !== 0) return;
-    if (event.target.closest('input, button:not(.print):not(.folder):not(.record):not(.ticket):not(.pixel):not(.polaroid)')) return;
+    if (event.target.closest('input, button:not(.vibe-lab-trigger):not(.print):not(.folder):not(.record):not(.ticket):not(.pixel):not(.polaroid)')) return;
     start = {x: event.clientX, y: event.clientY, offset: {...offset}, target: event.target};
     moved = false;
     element.style.zIndex = String(++nextObjectZ);
@@ -295,7 +296,7 @@ function initHeroInteractions() {
       }
       window.open(figmaUrl, '_blank', 'noopener,noreferrer');
     }),
-    attachDrag(terminal, desk)
+    attachDrag(terminal, desk, () => scrollToSection('#vibe-coding'))
   ];
   select('.reset-layout').addEventListener('click', () => resetters.forEach(reset => reset()));
   const cancelHoverFlash = initCameraHoverFlash(identity);
@@ -383,53 +384,6 @@ function initCameraHoverFlash(camera) {
   camera.addEventListener('pointerdown', cancel);
   motionPreference.addEventListener('change', cancel);
   return cancel;
-}
-
-function typeTerminal(text, delay = 16) {
-  const output = select('.terminal-output');
-  output.textContent = '';
-  if (reducedMotion) {
-    output.textContent = text;
-    return;
-  }
-  [...text].forEach((character, index) => setTimeout(() => { output.textContent += character; }, index * delay));
-}
-
-function initTerminal() {
-  const terminal = select('.terminal');
-  const output = select('.terminal-output');
-  const form = select('.terminal-form');
-  const input = form.querySelector('input');
-  const prompt = select('.terminal-prompt');
-  let started = false;
-  const start = () => {
-    if (started) return;
-    started = true;
-    const outputIntro = () => typeTerminal(`whoami\n${profile.role} / ${profile.name}\n\ninterests\nUI/UX · 数字体验 · 原型`, 12);
-    if (document.documentElement.classList.contains('intro-pending')) {
-      window.addEventListener('brandintroend', () => setTimeout(outputIntro, introTiming.terminalText), {once: true});
-    } else if (document.body.classList.contains('home-entry-running')) {
-      window.addEventListener('homeentryend', outputIntro, {once: true});
-    }
-    else outputIntro();
-  };
-  new IntersectionObserver(entries => entries.forEach(entry => entry.isIntersecting && start()), {threshold: .5}).observe(terminal);
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const command = input.value.trim().toLowerCase();
-    const responses = {
-      help: 'help · whoami · about · work · playground · clear',
-      whoami: 'Interaction Designer\nUI/UX · 用户研究 · 交互原型',
-      about: '正在前往 About…',
-      work: '正在前往 Work…',
-      playground: '正在前往 Playground…'
-    };
-    if (command === 'clear') output.textContent = '';
-    else output.textContent += `${output.textContent ? '\n\n' : ''}> ${command || 'help'}\n${responses[command] || '未找到命令。输入 help 查看可用命令。'}`;
-    if (['about', 'work', 'playground'].includes(command)) setTimeout(() => scrollToSection('#' + command), 180);
-    input.value = '';
-  });
-  input.addEventListener('input', () => { prompt.textContent = input.value || '_'; });
 }
 
 const folderButtons = folders.map(item => {
@@ -545,6 +499,6 @@ alignInitialAnchor();
 revealSections();
 markNavigation();
 initHeroInteractions();
-initTerminal();
+renderVibeProjects(select('.vibe-cards'));
 initViewer();
 initPlayground();

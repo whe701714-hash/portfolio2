@@ -1,0 +1,36 @@
+.terminal.vibe-lab-trigger{min-height:0;padding:0;border:0;background:none;box-shadow:none;overflow:visible;text-align:left;cursor:pointer;transition:transform 380ms cubic-bezier(.22,1,.36,1);color:#483965}
+.terminal.vibe-lab-trigger:is(:hover,:focus-visible):not(.is-dragging){--hover-y:-7px;--hover-scale:1.04;--hover-angle:calc(-1 * var(--angle));box-shadow:none}
+.vibe-deck{display:block;border-radius:9px;background:linear-gradient(145deg,#e4dafa,#c4b5ec);box-shadow:inset 0 2px #fff8,inset 0 -4px #9982c133,0 9px 18px #513b6129;padding:9px}
+.vibe-title,.vibe-status{display:flex;align-items:center;gap:5px;font:600 clamp(7px,.75vw,12px)/1.2 var(--mono)}
+.vibe-title{padding:2px 3px 7px}.vibe-title i{width:7px;aspect-ratio:1;border-radius:50%;background:#ee9fbd}.vibe-title i:nth-child(2){background:#f5da8e}.vibe-title i:nth-child(3){background:#a2d7b5}.vibe-title span{margin-left:4px}
+.vibe-code{display:block;padding:8px;border-radius:5px;background:#f6f0ffb8;white-space:nowrap;font:clamp(6.5px,.81vw,13px)/1.3 var(--mono);color:#483965}
+.vibe-code b{color:#713fb0}.vibe-code em{color:#337255;font-style:normal}.vibe-code strong{color:#365caa}.vibe-comment{display:inline-block;color:#4e705c;overflow:hidden;vertical-align:bottom;max-width:100%}
+.vibe-status{position:relative;justify-content:space-between;padding:6px 2px 1px;min-height:23px}
+.vibe-success{position:absolute;left:2px;color:#285e43;opacity:0}.vibe-run{margin-left:auto;border-radius:5px;background:#f7efce;padding:3px 7px;color:#59446c}
+.vibe-label{display:block;text-align:center;margin-top:8px;color:var(--ink);font:13px var(--mono)}
+.vibe-lab-trigger:is(:hover,:focus-visible):not(.is-dragging) .vibe-comment{animation:vibe-type 1.1s steps(24,end) both,vibe-caret 260ms steps(2,end) 4}
+.vibe-lab-trigger:is(:hover,:focus-visible):not(.is-dragging) .vibe-run{animation:vibe-run .37s 1.05s both}
+.vibe-lab-trigger:is(:hover,:focus-visible):not(.is-dragging) .vibe-ready{animation:vibe-hide .18s 1.28s both}
+.vibe-lab-trigger:is(:hover,:focus-visible):not(.is-dragging) .vibe-success{animation:vibe-show .2s 1.28s both}
+@keyframes vibe-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes vibe-caret{50%{box-shadow:inset -1px 0 #69508e}}
+@keyframes vibe-run{50%{background:#fff9c7;box-shadow:0 0 8px #ffe690}}
+@keyframes vibe-show{to{opacity:1}}@keyframes vibe-hide{to{opacity:0}}
+.vibe-section{scroll-margin-top:28px;padding:clamp(20px,5vw,60px) 0 clamp(40px,7vw,96px)}
+.vibe-section-head{margin:0 0 24px;color:#3e315a}
+.vibe-section-head h2{margin:0;font-size:clamp(30px,5vw,50px);line-height:1.12}
+.vibe-section-head h2 span{color:#8d70ba}.vibe-section-head p{margin:7px 0 0;color:#625772}
+.vibe-section-head p[lang=en]{font-weight:700}
+.vibe-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,2.5vw,26px)}
+.vibe-card{position:relative;display:block;background:#f4eefb;color:#3e315a;border-radius:15px;overflow:hidden;text-decoration:none;box-shadow:0 6px 18px #49317314;transition:transform 300ms ease,box-shadow 300ms ease}
+.vibe-card:hover,.vibe-card:focus-visible{transform:translateY(-5px);box-shadow:0 12px 23px #49317326}
+.vibe-cover-frame{overflow:hidden;aspect-ratio:16/10;background:#e8dff5}
+.vibe-cover{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform 300ms ease}
+.vibe-card:hover .vibe-cover,.vibe-card:focus-visible .vibe-cover{transform:scale(1.04)}
+.vibe-cover-placeholder{display:grid;place-items:center;color:#a789c9;font-size:clamp(40px,8vw,86px);background:#ebe1f7}
+.vibe-card-info{padding:clamp(13px,2vw,21px)}.vibe-card-info h3{margin:0}.vibe-card-info p{margin:4px 0 10px}
+.vibe-tags{display:flex;flex-wrap:wrap;gap:6px}.vibe-tags span{font-size:12px;padding:4px 8px;border-radius:8px;background:#e8dcf6}
+.vibe-project-arrow{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:33px;aspect-ratio:1;border-radius:50%;background:#f8f2ff;color:#584277;transition:transform 300ms ease}
+.vibe-card:hover .vibe-project-arrow,.vibe-card:focus-visible .vibe-project-arrow{transform:translate(2px,-2px)}
+@media(max-width:640px){.vibe-cards{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.vibe-lab-trigger *{animation:none!important}.vibe-lab-trigger:is(:hover,:focus-visible) .vibe-ready{opacity:0}.vibe-lab-trigger:is(:hover,:focus-visible) .vibe-success{opacity:1}.vibe-card,.vibe-cover,.vibe-project-arrow{transition:none}.vibe-card:is(:hover,:focus-visible),.vibe-card:is(:hover,:focus-visible) :is(.vibe-cover,.vibe-project-arrow){transform:none}}
