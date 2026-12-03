@@ -407,7 +407,8 @@ const categoryButtons = [...new Set(projects.map(project => project.category))].
 });
 
 function projectMarkup(project, index) {
-  return `<article class="project panel" style="--item-delay:${index * 70}ms"><button class="project-image" aria-label="查看 ${project.name}"><img src="${asset(project.cover)}" alt="${project.name} 示例图片"></button><div><small>${project.placeholder ? '占位项目 · ' : ''}${project.year}</small><h3>${project.name}</h3><p>${project.summary}</p><p class="project-tools">${project.tools.join(' / ')}</p><button class="detail">查看详情</button></div></article>`;
+  const url = `project.html?id=${encodeURIComponent(project.id)}`;
+  return `<article class="project panel" style="--item-delay:${index * 70}ms"><a class="project-image" href="${url}" aria-label="查看 ${project.name}"><img src="${asset(project.cover)}" alt="${project.name} 示例图片"></a><div><small>${project.placeholder ? '占位项目 · ' : ''}${project.year}</small><h3>${project.name}</h3><p>${project.summary}</p><p class="project-tools">${project.tools.join(' / ')}</p><a class="detail" href="${url}">查看详情</a></div></article>`;
 }
 
 function renderWork() {
@@ -422,9 +423,6 @@ function renderWork() {
   }
   const currentProjects = projects.filter(project => project.category === category);
   work.innerHTML = currentProjects.map(projectMarkup).join('');
-  currentProjects.forEach((project, index) => {
-    work.children[index].querySelectorAll('button').forEach(element => element.addEventListener('click', () => openProject(project)));
-  });
 }
 
 function openViewer(content, items = [], index = 0) {
@@ -437,10 +435,6 @@ function openViewer(content, items = [], index = 0) {
   viewer.scrollTop = 0;
   if (items.length) openExperiment(index);
   select('.close').focus();
-}
-
-function openProject(project) {
-  openViewer(`<h2 id="viewer-title">${project.name}</h2><p>${project.summary}</p><p class="project-tools">${project.year} · ${project.tools.join(' / ')}</p><img src="${asset(project.cover)}" alt="项目封面"><p>${project.placeholder ? '占位项目 · 项目信息与设计过程待替换。' : '项目过程待补充。'}</p>${project.stages.map(stage => `<figure><img loading="lazy" src="${asset(stage.image)}" alt="${stage.name}示例"><figcaption><strong>${stage.name}</strong> · ${stage.summary}</figcaption></figure>`).join('')}${project.link ? `<p><a href="${project.link}" target="_blank" rel="noreferrer">查看项目链接</a></p>` : ''}`);
 }
 
 function openExperiment(index) {
