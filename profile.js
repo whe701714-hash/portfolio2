@@ -4,6 +4,7 @@ export const profile = {
   avatar: 'assets/avatar-zi-yue.svg',
   bio: '',
   educationDates: '',
+  internship: '',
   email: '',
   socialLinks: [],
   figmaPortfolioUrl: ''

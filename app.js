@@ -331,11 +331,6 @@ function initHeroInteractions() {
   if(reducedMotion) identity.classList.add('photo-ready');
   else if(document.body.classList.contains('brand-intro-active')) window.addEventListener('homeentryend', shoot, {once:true});
   else setTimeout(shoot, 1050);
-  select('.memo').addEventListener('click', () => {
-    const memo = select('.memo');
-    const flipped = memo.classList.toggle('is-flipped');
-    memo.setAttribute('aria-pressed', String(flipped));
-  });
 }
 
 function initCameraHoverFlash(camera) {
@@ -492,17 +487,7 @@ renderProfile();
     dates.textContent = profile.educationDates;
     select('.about-education strong').after(dates);
   }
-  const contacts = document.querySelector('.about-contact');
-  for (const [label, href] of [
-    ['Email', profile.email ? 'mailto:' + profile.email : ''],
-    ['Figma Portfolio', profile.figmaPortfolioUrl]
-  ]) {
-    if (!href) continue;
-    const link = document.createElement('a');
-    link.href = href;
-    link.textContent = label;
-    contacts.prepend(link);
-  }
+  if (profile.internship) select('.about-internship').textContent = profile.internship;
 }
 animateIntro();
 renderWork();
