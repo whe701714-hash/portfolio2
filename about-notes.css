@@ -30,3 +30,38 @@
 .about-tool-tip{position:absolute;left:0;bottom:calc(100% + 5px);width:max-content;max-width:145px;padding:4px 6px;border-radius:6px;background:#fff;box-shadow:0 4px 10px #49317326;font:11px/1.35 var(--mono);visibility:hidden;pointer-events:none}
 .about-tool:is(:hover,:focus-visible) .about-tool-tip{visibility:visible}
 @media(prefers-reduced-motion:reduce){.about-tool:is(:hover,:focus-visible){transform:none}}
+/* Compact editorial layout for the existing About content. */
+.about-notes{width:min(1060px,calc(100% - 48px));padding-block:clamp(25px,4vw,48px)}
+.about-mast h2{font-size:clamp(34px,4.9vw,62px);margin:3px 0 6px}
+.about-mast>span{display:inline-block;padding:2px 7px;background:#d5ebdd}
+.about-intro{grid-template-columns:clamp(110px,14vw,152px) minmax(0,1fr);gap:clamp(20px,5vw,64px);margin-top:19px}
+.about-notes .about-photo{position:relative;width:100%}
+.about-photo::before{content:"";position:absolute;z-index:1;top:-4px;left:32%;width:36%;height:13px;background:#f5c9dacc;rotate:7deg;pointer-events:none}
+.about-bio h3{font-size:clamp(25px,3.5vw,44px)}
+.about-bio p{max-width:72ch}
+.about-experience{grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:clamp(14px,4vw,42px);margin-top:clamp(19px,4vw,35px)}
+.about-experience>section{border-top:0;padding-top:0}
+.about-experience h3{display:table;padding:1px 7px;background:#f9de7980}
+.about-experience .about-education h3{background:#b8d5fa}
+.about-toolbox{margin-top:clamp(20px,3vw,34px)}
+.about-toolbox h3{display:table;padding:1px 7px;background:#d8d1f2}
+.about-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px 14px}
+.about-tools>div{min-width:0}
+.about-tools dd{gap:clamp(3px,1vw,8px)}
+.about-tools>div:nth-child(2) .about-tool{background:#fff1c9}
+.about-tools>div:nth-child(3) .about-tool{background:#d5ebdd}
+.about-internship-row{margin-top:clamp(15px,2.5vw,29px)}
+.about-internship-row h3{font-size:18px;margin-bottom:4px}
+@media(max-width:620px){
+  .about-notes{width:calc(100% - 32px)}
+  .about-intro{grid-template-columns:82px minmax(0,1fr);gap:14px;align-items:start}
+  .about-notes .about-photo{padding:6px}
+  .about-photo figcaption{font-size:14px}
+  .about-experience{grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);gap:13px}
+  .about-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .about-tools dd{flex-wrap:wrap}
+  .about-tool{width:28px;height:28px;border-radius:7px}
+  .about-tool>svg{width:18px;height:18px}
+  .about-tool-tip{max-width:min(100px,30vw)}
+  .about-tools>div:last-child .about-tool-tip{left:auto;right:0}
+}
