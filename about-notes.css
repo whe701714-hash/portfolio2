@@ -70,3 +70,35 @@
   .about-tool:is(:hover,:focus-visible) { transform: none; }
   .about-notes .about-photo:hover { rotate: -4deg; translate: none; }
 }
+/* Portrait, introduction, and practice share the same top alignment. */
+.about-intro { grid-template-columns: repeat(12,minmax(0,1fr)); }
+.about-identity { grid-column: span 3; min-width: 0; text-align: center; }
+.about-identity .about-photo { width: min(72%,190px); margin-inline: auto; }
+.about-identity h3 { margin-top: 22px; font-size: 24px; line-height: 1.2; }
+.about-identity .about-role { margin-top: 6px; font-size: 16px; line-height: 1.4; color: #526a8d; }
+.about-bio { grid-column: span 4; }
+.about-side { grid-column: span 5; min-width: 0; }
+.about-notes :is(.about-bio,.about-education,.about-experience,.about-toolbox,.about-internship-row) h3 { font-size: 24px; line-height: 1.15; font-weight: 650; letter-spacing: -.025em; }
+.about-bio > p,.about-experience p,.about-education p,.about-internship-row p { font-size: 16px; line-height: 1.7; }
+.about-bio > p,.about-experience p { margin-top: 9px; }
+.about-experience { position: relative; isolation: isolate; background: transparent; padding: 0 0 13px; }
+.about-experience::before { content: ""; position: absolute; z-index: -1; inset: -10px -10px 0; background: #f8eed0; pointer-events: none; }
+.about-experience > section,.about-toolbox { display: block; }
+.about-toolbox { margin-top: 25px; }
+.about-tools { margin-top: 10px !important; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.about-tools dd { gap: 4px; }
+.about-tool { width: clamp(26px,2.5vw,38px); height: clamp(26px,2.5vw,38px); }
+.about-tool > svg { width: 64%; height: 64%; }
+.about-tools > div:last-child .about-tool-tip { left: auto; right: 0; }
+@media(max-width:1000px) {
+  .about-identity { grid-column: span 4; }
+  .about-bio { grid-column: span 8; }
+  .about-side { grid-column: 5 / -1; }
+}
+@media(max-width:580px) {
+  .about-intro { row-gap: 25px; }
+  .about-identity,.about-bio,.about-side { grid-column: 1 / -1; }
+  .about-identity .about-photo { width: 110px; }
+  .about-identity h3 { margin-top: 15px; }
+  .about-experience::before { inset-inline: -8px; }
+}
