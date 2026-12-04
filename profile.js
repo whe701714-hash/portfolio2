@@ -3,6 +3,7 @@ export const profile = {
   role: 'Interaction Designer',
   avatar: 'assets/avatar-zi-yue.svg',
   bio: '',
+  educationDates: '',
   email: '',
   socialLinks: [],
   figmaPortfolioUrl: ''

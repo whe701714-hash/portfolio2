@@ -11,11 +11,12 @@
 <link rel="stylesheet" href="visual.css?v=photo-about">
 <link rel="stylesheet" href="desk-dog.css">
 <link rel="stylesheet" href="sound-toy.css">
+<link rel="stylesheet" href="about-notes.css">
 <link rel="stylesheet" href="vibe-lab.css?v=section">
 <link rel="stylesheet" href="desk-stickers.css?v=prone">
 <link rel="preload" as="image" href="assets/prone-sleep.webp">
 <link rel="preload" as="image" href="assets/prone-awake.webp">
-<script type="module" src="app.js?v=project-pages"></script>
+<script type="module" src="app.js?v=about-notes"></script>
 <script type="module" src="desk-dog.js?v=desk-entry"></script>
 </head>
 <body id="top">
@@ -76,9 +77,37 @@
 <button class="reset-layout" type="button">Reset layout</button>
 </div>
 </section>
-<section class="about wrap" id="about" aria-labelledby="about-title">
-<header class="section-head"><span>ABOUT</span><h2 id="about-title">关于我</h2></header>
-<div class="about-paper"><button class="memo" type="button" aria-pressed="false"><span class="memo-front"><h3>关于我</h3><p class="profile-bio"></p><small>个人介绍占位</small></span><span class="memo-back"><strong>设计关键词</strong><p>好奇、清晰、关怀、测试、迭代。</p></span></button><div class="statement"><p>我从用户的目标和使用情境出发，用<span>清晰的交互逻辑</span>连接信息架构、界面与反馈。</p><p class="skills">用户研究 / 交互设计 / UI设计 / 信息架构 / 原型设计 / 可用性测试</p><p class="interests">也通过界面动效、图标和创意编程探索数字体验的更多可能。</p></div></div>
+<section class="about wrap about-notes" id="about" aria-labelledby="about-title">
+  <header class="about-mast"><span>01 / ABOUT</span><h2 id="about-title">About Me.</h2><p>关于我 · 认识设计背后的我</p></header>
+  <div class="about-intro">
+    <figure class="about-photo"><img data-profile-avatar src="assets/avatar-zi-yue.svg" alt="Zi Yue 的头像" loading="lazy"><figcaption>Zi Yue</figcaption></figure>
+    <div class="about-bio">
+      <h3>陈高子玥</h3><p class="about-role">Interaction &amp; Product Designer</p><p>交互设计师 / 产品设计实践者</p>
+      <ul class="about-tags"><li>Interaction Design</li><li>UI/UX Design</li><li>Product Design</li><li>Creative Web</li><li>AI &amp; Vibe Coding</li></ul>
+      <p>你好，我是陈高子玥，一名拥有工业设计背景的交互设计师。我喜欢从日常生活中发现问题，通过观察、研究和设计，把抽象的想法做成有实际价值的产品与体验。</p>
+      <p>做实体产品时，我关注形态、功能结构、人机关系和使用场景。做数字体验时，我关注用户行为、信息架构、界面表达和体验逻辑。我想探索这两种实践如何让人与产品、人与技术的交互变得更自然、更有趣。</p>
+      <p>我也在用 AI 和 Vibe Coding 把设计想法做成可以亲手体验的作品。</p>
+      <button class="memo about-quote" type="button" aria-pressed="false" aria-label="翻看设计便签"><span class="memo-front"><strong>Design begins with curiosity.</strong><span>设计始于好奇，让想法成为可以被体验的现实。</span></span><span class="memo-back"><strong>设计关键词</strong><span>好奇、清晰、关怀、测试、迭代。</span></span></button>
+    </div>
+  </div>
+  <div class="about-study">
+    <section><h3>Education <small>教育背景</small></h3><div class="about-education"><strong>浙江科技大学</strong><p>工业设计 · 本科</p><p>工业设计方法、产品设计、人机工程、交互设计、界面设计、设计研究、三维建模。</p></div></section>
+    <section><h3>My Toolbox. <small>我的设计工具箱</small></h3><dl class="about-tools">
+      <div><dt>数字设计</dt><dd><span title="Figma · 界面设计与原型">Figma</span><span title="Illustrator · 展板与矢量图">Illustrator</span></dd></div>
+      <div><dt>工业设计</dt><dd><span title="Rhino · 三维建模">Rhino</span><span title="KeyShot · 产品渲染">KeyShot</span></dd></div>
+      <div><dt>AI 与创意开发</dt><dd><span title="Codex · AI 辅助编程">Codex</span><span title="GitHub · 版本管理与发布">GitHub</span></dd></div>
+    </dl></section>
+  </div>
+  <section class="about-directions"><h3>What I Do.</h3><p>从实体产品到数字体验，探索设计的更多可能。</p>
+    <div class="about-bento">
+      <article><div class="about-art about-art-ui" aria-hidden="true"><i></i><i></i><i></i></div><h4>Interaction Design <small>交互设计</small></h4><p>用研究、信息架构和原型，让数字产品更自然、更易用。</p><small>UI/UX · 用户研究 · 交互原型</small></article>
+      <article><div class="about-art about-art-object" aria-hidden="true"><i></i><i></i><i></i></div><h4>Product Design <small>实体产品设计</small></h4><p>从真实场景出发，探索产品形态、结构和人机关系。</p><small>产品造型 · 人机工程 · 三维建模</small></article>
+      <article><div class="about-art about-art-web" aria-hidden="true"><i></i><i></i><i></i></div><h4>Creative Web <small>创意网页设计</small></h4><p>用视觉叙事和趣味反馈，创造有记忆点的网页。</p><small>视觉叙事 · 网页设计 · 交互动效</small></article>
+      <article><div class="about-art about-art-code" aria-hidden="true"><code>await create();</code></div><h4>AI &amp; Vibe Coding <small>AI 与创意编程</small></h4><p>用自然语言和快速原型，把想法变成可交互的作品。</p><small>AI 辅助设计 · 创意开发</small></article>
+    </div>
+  </section>
+  <section class="about-process"><h3>How I Design.</h3><p>从问题出发，让想法成为体验。</p><ol><li><strong>Observe · 观察</strong><p>从真实生活与使用场景中发现问题。</p></li><li><strong>Research · 研究</strong><p>理解用户需求、行为与使用环境。</p></li><li><strong>Explore · 探索</strong><p>用草图、概念发散和设计实验寻找可能性。</p></li><li><strong>Prototype · 原型</strong><p>用交互原型、实体模型或创意编程验证想法。</p></li><li><strong>Iterate · 迭代</strong><p>根据测试与反馈持续优化体验。</p></li></ol></section>
+  <div class="about-end"><section><h3>Beyond Design.</h3><p>我喜欢探索新的设计工具、人工智能与创意技术，也享受把小想法反复尝试、制作和修改，直到它成为真实作品的过程。</p><p>对我而言，设计也是一种观察生活、表达想法和保持好奇心的方式。</p><span class="about-dog" role="img" aria-label="黑色小狗贴画"></span></section><section><h3>Let's Create Something.</h3><p>期待与你一起创造有趣的设计。</p><nav class="about-contact" aria-label="联系方式"><a href="https://github.com/whe701714-hash" target="_blank" rel="noopener noreferrer">GitHub ↗</a></nav></section></div>
 </section>
 <section class="work wrap" id="work" aria-labelledby="work-title">
 <header class="section-head"><span>WORK</span><h2 id="work-title">精选作品</h2></header>

@@ -60,7 +60,6 @@ function renderProfile() {
   });
   nameNode.setAttribute('aria-label', name);
   select('.brand-intro__role').textContent = role.toUpperCase();
-  select('.profile-bio').textContent = profile.bio || '个人介绍暂缺，后续更新。';
   selectAll('[data-profile-avatar]').forEach(image => {
     image.src = profile.avatar;
     image.alt = `${name} 头像占位`;
@@ -487,6 +486,24 @@ selectAll('.bar nav a, .brand, .footer a').forEach(link => link.addEventListener
 }));
 
 renderProfile();
+{
+  if (profile.educationDates) {
+    const dates = document.createElement('p');
+    dates.textContent = profile.educationDates;
+    select('.about-education strong').after(dates);
+  }
+  const contacts = document.querySelector('.about-contact');
+  for (const [label, href] of [
+    ['Email', profile.email ? 'mailto:' + profile.email : ''],
+    ['Figma Portfolio', profile.figmaPortfolioUrl]
+  ]) {
+    if (!href) continue;
+    const link = document.createElement('a');
+    link.href = href;
+    link.textContent = label;
+    contacts.prepend(link);
+  }
+}
 animateIntro();
 renderWork();
 alignInitialAnchor();
