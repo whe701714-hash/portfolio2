@@ -18,3 +18,15 @@
 @keyframes about-appear{from{opacity:0;transform:translateY(9px)}}
 @media(max-width:620px){.about-notes{width:calc(100% - 32px)}.about-intro{grid-template-columns:1fr;gap:18px}.about-notes .about-photo{width:108px}.about-experience{grid-template-columns:1fr;gap:13px}}
 @media(prefers-reduced-motion:reduce){.about-notes *{animation:none!important;transition:none!important}.about-photo:hover{rotate:-4deg;translate:none}}
+.about-toolbox{margin-top:clamp(20px,4vw,36px)}
+.about-toolbox h3{font-size:clamp(19px,2.5vw,28px)}
+.about-toolbox h3 small{margin-left:7px;font-size:13px;font-weight:400;color:#445b90}
+.about-tools{display:flex;flex-wrap:wrap;gap:10px 24px;margin:8px 0 0}
+.about-tools dt{font-size:13px;font-weight:650}
+.about-tools dd{display:flex;gap:5px;margin:4px 0 0}
+.about-tool{position:relative;display:grid;place-items:center;width:38px;height:38px;border-radius:9px;background:#eee9f8;color:#302b3c;transition:transform 250ms ease}
+.about-tool>svg{display:block;width:23px;height:23px;fill:currentColor}
+.about-tool:is(:hover,:focus-visible){transform:translateY(-2px);z-index:2}
+.about-tool-tip{position:absolute;left:0;bottom:calc(100% + 5px);width:max-content;max-width:145px;padding:4px 6px;border-radius:6px;background:#fff;box-shadow:0 4px 10px #49317326;font:11px/1.35 var(--mono);visibility:hidden;pointer-events:none}
+.about-tool:is(:hover,:focus-visible) .about-tool-tip{visibility:visible}
+@media(prefers-reduced-motion:reduce){.about-tool:is(:hover,:focus-visible){transform:none}}
