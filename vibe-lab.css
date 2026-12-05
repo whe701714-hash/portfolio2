@@ -34,3 +34,10 @@
 .vibe-card:hover .vibe-project-arrow,.vibe-card:focus-visible .vibe-project-arrow{transform:translate(2px,-2px)}
 @media(max-width:640px){.vibe-cards{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.vibe-lab-trigger *{animation:none!important}.vibe-lab-trigger:is(:hover,:focus-visible) .vibe-ready{opacity:0}.vibe-lab-trigger:is(:hover,:focus-visible) .vibe-success{opacity:1}.vibe-card,.vibe-cover,.vibe-project-arrow{transition:none}.vibe-card:is(:hover,:focus-visible),.vibe-card:is(:hover,:focus-visible) :is(.vibe-cover,.vibe-project-arrow){transform:none}}
+.print .vibe-print-caption {
+  position:absolute;top:8px;left:8px;max-width:calc(100% - 16px);box-sizing:border-box;
+  margin:0;padding:5px 8px;border-radius:5px;background:#f9f6fff2;color:#39304b;
+  font:clamp(9px,1vw,13px)/1.35 system-ui,sans-serif;pointer-events:none;
+}
+.vibe-print-caption strong,.vibe-print-caption small{display:block}
+.vibe-print-caption small{font-size:.88em;margin-top:2px}
