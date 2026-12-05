@@ -53,10 +53,10 @@
 #vibe-coding .coding-print:is(:hover,:focus-visible) { --hover-angle:calc(-1 * var(--angle));--hover-scale:1.05;z-index:60!important; }
 #vibe-coding .coding-print.is-dragging { z-index:70!important; }
 .coding-print-surface {
-  display:grid;place-items:center;overflow:hidden;aspect-ratio:var(--ratio);
+  position:relative;display:grid;place-items:center;overflow:hidden;aspect-ratio:var(--ratio);
   background:#e7e2f4;border-radius:5px;box-shadow:var(--shadow);
 }
-#vibe-coding .coding-print img { width:100%;height:100%;object-fit:contain;aspect-ratio:auto;box-shadow:none; }
+#vibe-coding .coding-print img { position:absolute;inset:0;width:100%;height:100%;object-fit:contain;aspect-ratio:auto;box-shadow:none; }
 [data-print=icons] .coding-print-surface { background:#f9e9ab; }
 [data-print=analysis] .coding-print-surface { background:#d9e7fc; }
 [data-print=process] .coding-print-surface { background:#f4d6e3; }
