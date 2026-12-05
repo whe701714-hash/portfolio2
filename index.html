@@ -12,11 +12,11 @@
 <link rel="stylesheet" href="desk-dog.css">
 <link rel="stylesheet" href="sound-toy.css">
 <link rel="stylesheet" href="about-notes.css?v=typography">
-<link rel="stylesheet" href="vibe-lab.css?v=collage-contain">
+<link rel="stylesheet" href="vibe-lab.css?v=restored-vibe">
 <link rel="stylesheet" href="desk-stickers.css?v=prone">
 <link rel="preload" as="image" href="assets/prone-sleep.webp">
 <link rel="preload" as="image" href="assets/prone-awake.webp">
-<script type="module" src="app.js?v=vibe-collage"></script>
+<script type="module" src="app.js?v=restored-vibe"></script>
 <script type="module" src="desk-dog.js?v=desk-entry"></script>
 </head>
 <body id="top">
@@ -36,7 +36,7 @@
 </section>
 <header class="bar wrap">
 <a class="brand" href="#top">设计手记<span>®</span></a>
-<nav aria-label="栏目"><a href="#about">About</a><a href="#work">Work</a><a href="#vibe-coding">Vibe Coding</a></nav>
+<nav aria-label="栏目"><a href="#about">About</a><a href="#work">Work</a><a href="#playground">Playground</a></nav>
 </header>
 <main>
 <section class="hero wrap" aria-labelledby="title">
@@ -126,11 +126,20 @@
 <div class="window-body"><div class="folders" aria-label="作品文件夹"></div><div class="window-content"><div class="categories" aria-label="项目分类"></div><div id="work-content"></div></div></div>
 </div>
 </section>
-<section class="play wrap" id="vibe-coding" aria-labelledby="play-title">
-<header class="section-head" id="playground"><span>CREATIVE DEVELOPMENT</span><h2 id="play-title">Vibe Coding</h2></header>
-<div class="pinboard" aria-label="开发项目图片拼贴"></div><button class="reset-playground" type="button">Reset layout</button>
+<section id="vibe-coding" class="wrap vibe-section" aria-labelledby="vibe-heading">
+  <header class="vibe-section-head">
+    <h2 id="vibe-heading" tabindex="-1">Vibe Coding <span aria-hidden="true">✳</span></h2>
+    <p lang="en">Ideas into Reality</p>
+    <p>从创意到实现，用 AI 与代码探索设计的更多可能。</p>
+  </header>
+  <div class="vibe-cards"></div>
+</section>
+<section class="play wrap" id="playground" aria-labelledby="play-title">
+<header class="section-head"><span>PLAYGROUND</span><h2 id="play-title">创意实验</h2></header>
+<div class="pinboard" aria-label="实验图片拼贴"></div><button class="reset-playground" type="button">Reset layout</button>
 </section>
 </main>
 <footer class="wrap footer"><span>设计手记 · 交互设计作品集</span><a href="#top">返回顶部</a></footer>
+<dialog id="viewer" aria-labelledby="viewer-title"><div class="viewer-bar"><button type="button" class="close">返回</button><span>设计手记 / 工作台</span><div class="viewer-navigation"><button type="button" class="previous" aria-label="上一张">上一张</button><button type="button" class="next" aria-label="下一张">下一张</button></div></div><div id="viewer-content"></div></dialog>
 </body>
 </html>
