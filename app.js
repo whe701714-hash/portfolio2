@@ -1,5 +1,6 @@
-import {folders,projects,experiments,asset} from './content.js';
+import {folders,projects,asset} from './content.js';
 import {profile} from './profile.js';
+import {codingPrints} from './coding-prints.js';
 import {initSoundToy} from './sound-toy.js';
 
 const select = selector => document.querySelector(selector);
@@ -419,30 +420,47 @@ function renderWork() {
 
 function initPlayground() {
   const layouts = [];
-  const wallProjects = {
-    1: {title: 'Icon Studio', description: '用 AI 生成风格一致的图标。', cover: 'assets/lab-icon.webp', url: 'https://whe701714-hash.github.io/Icon-Studio/#studio'}
-  };
-  experiments.forEach(([, title, x, y, width, angle, ratio], index) => {
-    const project = wallProjects[index];
-    if (!project?.cover || !project.url) return;
+  for (const [index, item] of codingPrints.entries()) {
     const print = document.createElement('button');
     print.type = 'button';
-    print.className = 'print';
-    Object.entries({x: x + '%', y: y + '%', w: width + '%', angle: angle + 'deg', ratio}).forEach(([name, value]) => print.style.setProperty('--' + name, value));
+    print.className = 'print coding-print';
+    print.dataset.print = item.id;
+    print.setAttribute('aria-label', item.title);
+    if (!item.url) print.tabIndex = -1;
+    const [x,y,w,angle,ratio] = item.layout;
+    Object.entries({x: x + '%', y: y + '%', w: w + '%', angle: angle + 'deg', ratio}).forEach(([name, value]) => print.style.setProperty('--' + name, value));
     print.style.setProperty('--play-delay', String(index * 75));
-    print.innerHTML = `<img loading="lazy" src="${project.cover}" alt=""><span aria-hidden="true" style="visibility:hidden">${title}</span>`;
+    const surface = document.createElement('div');
+    surface.className = 'coding-print-surface';
+    if (item.cover) {
+      const image = document.createElement('img');
+      image.src = item.cover;
+      image.alt = item.title;
+      image.loading = 'lazy';
+      surface.append(image);
+    } else if (item.code) {
+      const snippet = document.createElement('pre');
+      snippet.textContent = item.code;
+      surface.append(snippet);
+    } else {
+      const status = document.createElement('small');
+      status.textContent = '素材待补充';
+      surface.classList.add('coding-print-placeholder');
+      surface.append(status);
+    }
     const caption = document.createElement('span');
-    caption.className = 'vibe-print-caption';
-    const name = document.createElement('strong');
-    name.textContent = project.title;
-    const description = document.createElement('small');
-    description.textContent = project.description;
-    caption.append(name, description);
-    print.append(caption);
-    print.setAttribute('aria-label', project.title + ' · ' + project.description);
+    caption.className = 'coding-print-label';
+    caption.textContent = item.title;
+    print.append(surface, caption);
+    if (item.url) {
+      const tip = document.createElement('small');
+      tip.className = 'coding-print-visit';
+      tip.textContent = 'Visit Website ↗';
+      print.append(tip);
+    }
     pinboard.append(print);
-    layouts.push(attachDrag(print, pinboard, () => window.open(project.url, '_blank', 'noopener,noreferrer')));
-  });
+    layouts.push(attachDrag(print, pinboard, item.url ? () => window.open(item.url, '_blank', 'noopener,noreferrer') : undefined));
+  }
   select('.reset-playground').addEventListener('click', () => layouts.forEach(reset => reset()));
 }
 

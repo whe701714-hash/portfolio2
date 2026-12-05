@@ -41,3 +41,36 @@
 }
 .vibe-print-caption strong,.vibe-print-caption small{display:block}
 .vibe-print-caption small{font-size:.88em;margin-top:2px}
+/* Keep the original Playground print and drag mechanics. */
+#vibe-coding .pinboard { height:clamp(305px,52vw,650px); }
+#vibe-coding .pinboard::before,#vibe-coding .pinboard::after {
+  content:"";position:absolute;z-index:0;pointer-events:none;background:center/contain no-repeat;width:6%;
+}
+#vibe-coding .pinboard::before { left:1%;top:42%;aspect-ratio:1;background-image:url("assets/curl-star.webp");rotate:-12deg; }
+#vibe-coding .pinboard::after { right:0;top:46%;aspect-ratio:2;background-image:url("assets/curl-wave.webp");rotate:12deg; }
+#vibe-coding .coding-print { transition:transform 350ms var(--ease);z-index:1; }
+#vibe-coding .coding-print[data-print=studio] { z-index:2; }
+#vibe-coding .coding-print:is(:hover,:focus-visible) { --hover-angle:calc(-1 * var(--angle));--hover-scale:1.05;z-index:60!important; }
+#vibe-coding .coding-print.is-dragging { z-index:70!important; }
+.coding-print-surface {
+  display:grid;place-items:center;overflow:hidden;aspect-ratio:var(--ratio);
+  background:#e7e2f4;border-radius:5px;box-shadow:var(--shadow);
+}
+#vibe-coding .coding-print img { width:100%;height:100%;object-fit:contain;aspect-ratio:auto;box-shadow:none; }
+[data-print=icons] .coding-print-surface { background:#f9e9ab; }
+[data-print=analysis] .coding-print-surface { background:#d9e7fc; }
+[data-print=process] .coding-print-surface { background:#f4d6e3; }
+[data-print=result] .coding-print-surface { background:#e7dff7; }
+.coding-print-surface pre { width:100%;margin:0;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#463956;font:clamp(6px,1.15vw,14px)/1.45 var(--mono); }
+.coding-print-placeholder small { color:#5e533e;font-size:clamp(8px,1vw,13px); }
+#vibe-coding .coding-print-label { font-size:clamp(8px,1vw,13px);color:#363342; }
+.coding-print-visit {
+  position:absolute;right:8px;bottom:30px;padding:5px 9px;border-radius:5px;
+  background:#fff9e9;color:#403454;opacity:0;transition:opacity 250ms ease;pointer-events:none;
+}
+.coding-print:is(:hover,:focus-visible) .coding-print-visit { opacity:1; }
+@media(max-width:640px){.coding-print-visit{font-size:8px;bottom:22px;padding:3px 4px}}
+@media(prefers-reduced-motion:reduce){
+  #vibe-coding .coding-print:is(:hover,:focus-visible){--hover-angle:0deg;--hover-scale:1}
+  .coding-print-visit{transition:none}
+}
