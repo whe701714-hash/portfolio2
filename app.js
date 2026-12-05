@@ -422,27 +422,26 @@ function initPlayground() {
   const wallProjects = {
     1: {title: 'Icon Studio', description: '用 AI 生成风格一致的图标。', cover: 'assets/lab-icon.webp', url: 'https://whe701714-hash.github.io/Icon-Studio/#studio'}
   };
-  experiments.forEach(([image, title, x, y, width, angle, ratio], index) => {
+  experiments.forEach(([, title, x, y, width, angle, ratio], index) => {
+    const project = wallProjects[index];
+    if (!project?.cover || !project.url) return;
     const print = document.createElement('button');
     print.type = 'button';
     print.className = 'print';
     Object.entries({x: x + '%', y: y + '%', w: width + '%', angle: angle + 'deg', ratio}).forEach(([name, value]) => print.style.setProperty('--' + name, value));
     print.style.setProperty('--play-delay', String(index * 75));
-    const project = wallProjects[index];
-    print.innerHTML = `<img loading="lazy" src="${project?.cover || asset(image)}" alt=""><span${project ? ' aria-hidden="true" style="visibility:hidden"' : ''}>${title}</span>`;
-    if (project) {
-      const caption = document.createElement('span');
-      caption.className = 'vibe-print-caption';
-      const name = document.createElement('strong');
-      name.textContent = project.title;
-      const description = document.createElement('small');
-      description.textContent = project.description;
-      caption.append(name, description);
-      print.append(caption);
-      print.setAttribute('aria-label', project.title + ' · ' + project.description);
-    } else print.tabIndex = -1;
+    print.innerHTML = `<img loading="lazy" src="${project.cover}" alt=""><span aria-hidden="true" style="visibility:hidden">${title}</span>`;
+    const caption = document.createElement('span');
+    caption.className = 'vibe-print-caption';
+    const name = document.createElement('strong');
+    name.textContent = project.title;
+    const description = document.createElement('small');
+    description.textContent = project.description;
+    caption.append(name, description);
+    print.append(caption);
+    print.setAttribute('aria-label', project.title + ' · ' + project.description);
     pinboard.append(print);
-    layouts.push(attachDrag(print, pinboard, project ? () => window.open(project.url, '_blank', 'noopener,noreferrer') : undefined));
+    layouts.push(attachDrag(print, pinboard, () => window.open(project.url, '_blank', 'noopener,noreferrer')));
   });
   select('.reset-playground').addEventListener('click', () => layouts.forEach(reset => reset()));
 }
