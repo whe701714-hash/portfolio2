@@ -1,6 +1,5 @@
 import {folders,projects,experiments,asset} from './content.js';
 import {profile} from './profile.js';
-import {renderVibeProjects} from './vibe-lab.js?v=two-projects';
 import {initSoundToy} from './sound-toy.js';
 
 const select = selector => document.querySelector(selector);
@@ -9,7 +8,6 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const work = select('#work-content');
 const categories = select('.categories');
 const folderBar = select('.folders');
-const viewer = select('#viewer');
 const note = select('.desk-note');
 const desk = select('.desk');
 const pinboard = select('.pinboard');
@@ -25,9 +23,6 @@ let homeIntroStarted = false;
 let introCompleted = false;
 let folder = folders[0].id;
 let category = projects[0].category;
-let returnFocus;
-let viewerItems = [];
-let viewerIndex = 0;
 let nextObjectZ = 20;
 
 function makeButton(text, handler) {
@@ -155,10 +150,13 @@ function markNavigation() {
     links.forEach(link => link.toggleAttribute('aria-current', link.hash === '#' + visible.target.id));
   }, {rootMargin: '-22% 0px -62%', threshold: [0, .1, .4]});
   selectAll('main section[id]').forEach(section => observer.observe(section));
-  window.addEventListener('hashchange', () => links.forEach(link => link.toggleAttribute('aria-current', link.hash === location.hash)));
+  window.addEventListener('hashchange', () => links.forEach(link => link.toggleAttribute('aria-current', link.hash === sectionHash(location.hash))));
 }
 
+const sectionHash = id => id === '#playground' ? '#vibe-coding' : id;
+
 function scrollToSection(id) {
+  id = sectionHash(id);
   const target = select(id);
   if (!target) return;
   target.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
@@ -169,7 +167,7 @@ function scrollToSection(id) {
 function alignInitialAnchor() {
   if (!['#about', '#work', '#playground', '#vibe-coding'].includes(location.hash)) return;
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    document.querySelector(location.hash)?.scrollIntoView({behavior: reducedMotion ? 'auto' : 'smooth', block: 'start'});
+    document.querySelector(sectionHash(location.hash))?.scrollIntoView({behavior: reducedMotion ? 'instant' : 'smooth', block: 'start'});
   }));
 }
 
@@ -419,54 +417,21 @@ function renderWork() {
   work.innerHTML = currentProjects.map(projectMarkup).join('');
 }
 
-function openViewer(content, items = [], index = 0) {
-  returnFocus = document.activeElement;
-  viewerItems = items;
-  viewerIndex = index;
-  select('.viewer-navigation').hidden = !items.length;
-  select('#viewer-content').innerHTML = content;
-  if (!viewer.open) viewer.showModal();
-  viewer.scrollTop = 0;
-  if (items.length) openExperiment(index);
-  select('.close').focus();
-}
-
-function openExperiment(index) {
-  const item = viewerItems[index];
-  if (!item) return;
-  viewerIndex = index;
-  select('#viewer-content').innerHTML = `<h2 id="viewer-title">${item.title}</h2><img src="${asset(item.image)}" alt="${item.title}示例"><p>创意实验 · 示例素材</p>`;
-}
-
-function initViewer() {
-  select('.close').addEventListener('click', () => viewer.close());
-  viewer.addEventListener('close', () => returnFocus?.focus({preventScroll: true}));
-  viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
-  select('.previous').addEventListener('click', () => openExperiment((viewerIndex - 1 + viewerItems.length) % viewerItems.length));
-  select('.next').addEventListener('click', () => openExperiment((viewerIndex + 1) % viewerItems.length));
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      if (viewer.open) viewer.close();
-      else closeNote();
-    }
-    if (!viewer.open || !viewerItems.length) return;
-    if (event.key === 'ArrowLeft') openExperiment((viewerIndex - 1 + viewerItems.length) % viewerItems.length);
-    if (event.key === 'ArrowRight') openExperiment((viewerIndex + 1) % viewerItems.length);
-  });
-}
-
 function initPlayground() {
   const layouts = [];
-  const experimentItems = experiments.map(([image, title], index) => ({image, title, index}));
+  const iconStudio = {cover: 'assets/lab-icon.webp', url: 'https://whe701714-hash.github.io/Icon-Studio/#studio'};
   experiments.forEach(([image, title, x, y, width, angle, ratio], index) => {
     const print = document.createElement('button');
     print.type = 'button';
     print.className = 'print';
     Object.entries({x: x + '%', y: y + '%', w: width + '%', angle: angle + 'deg', ratio}).forEach(([name, value]) => print.style.setProperty('--' + name, value));
     print.style.setProperty('--play-delay', String(index * 75));
-    print.innerHTML = `<img loading="lazy" src="${asset(image)}" alt=""><span>${title}</span>`;
+    const project = index === 1 ? iconStudio : null;
+    print.innerHTML = `<img loading="lazy" src="${project?.cover || asset(image)}" alt=""><span${project ? ' aria-hidden="true" style="visibility:hidden"' : ''}>${title}</span>`;
+    if (project) print.setAttribute('aria-label', 'Icon Studio');
+    else print.tabIndex = -1;
     pinboard.append(print);
-    layouts.push(attachDrag(print, pinboard, () => openViewer('', experimentItems, index)));
+    layouts.push(attachDrag(print, pinboard, project ? () => window.open(project.url, '_blank', 'noopener,noreferrer') : undefined));
   });
   select('.reset-playground').addEventListener('click', () => layouts.forEach(reset => reset()));
 }
@@ -495,6 +460,5 @@ alignInitialAnchor();
 revealSections();
 markNavigation();
 initHeroInteractions();
-renderVibeProjects(select('.vibe-cards'));
-initViewer();
 initPlayground();
+document.addEventListener('keydown', event => { if (event.key === 'Escape') closeNote(); });
